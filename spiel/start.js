@@ -1,0 +1,18 @@
+(() => {
+  const backbus = window.Backbus;
+  const ansicht = document.getElementById('ansicht');
+
+  ansicht.innerHTML = `
+    <h2>Deine erste Java-Methode</h2>
+    <p>Eine Methode bündelt Anweisungen. Diese Methode verdoppelt eine Zahl.</p>
+    <pre><code>int verdopple(int menge) {
+    return menge * 2;
+}</code></pre>
+    <p>Beim Aufruf <code>verdopple(3)</code> bekommt die Variable <code>menge</code>
+      den Wert <strong>3</strong>. Die Methode rechnet <code>3 * 2</code> und
+      gibt mit <code>return</code> die <strong>6</strong> zurück.</p>
+    <button type="button">Zur Karte</button>
+  `;
+  ansicht.querySelector('button').addEventListener('click', () => backbus.zeigeKarte());
+  backbus.sage('Willkommen im Backbus! Schau dir das Beispiel an. Auf der Karte findest du deine erste Station.', 'neutral');
+})();

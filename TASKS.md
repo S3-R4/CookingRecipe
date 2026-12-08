@@ -6,7 +6,7 @@ Die koordinierende Person trägt bei Vergabe einen Namen in die letzte Spalte ei
 
 | ID und Karte | Ergebnis | Wann beginnen | Zuständig / Stand |
 |---|---|---|---|
-| [01 · Start](docs/aufgaben/01-start.md) | Offline-Einstieg, feste Anzeigebereiche und gelöstes Beispiel | Sofort. Vollständiger Starttest nach 02–12. | offen |
+| [01 · Start](docs/aufgaben/01-start.md) | Offline-Einstieg, feste Anzeigebereiche und gelöstes Beispiel | Sofort. Vollständiger Starttest nach 02–12. | umgesetzt, vollständiger Starttest offen (08) |
 | [02 · Aufgabenansicht](docs/aufgaben/02-aufgabenansicht.md) | Auswahl prüfen und Einrückung pro Zeile bearbeiten | Sofort mit Beispieldaten. Integration mit 01 und 03. | erledigt |
 | [03 · Mika](docs/aufgaben/03-mika.md) | Randfigur und zugängliche Sprechblasen | Sofort. Integration mit 01 und 02. | erledigt |
 | [04 · Fortschritt](docs/aufgaben/04-fortschritt.md) | Einmaliger Abschluss pro Kartenmission | Sofort. | erledigt |
