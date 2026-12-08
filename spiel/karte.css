@@ -1,0 +1,54 @@
+.karte-fahrplan {
+  position: relative;
+  padding-inline-start: 3rem;
+}
+
+.karte-fahrplan::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 1.4rem;
+  border-inline-start: 0.2rem dashed #32685e;
+  content: '';
+}
+
+.karte-fahrplan ol {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.karte-fahrplan li {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #736054;
+  border-radius: 0.5rem;
+  background: #fff8e9;
+  color: #30221d;
+}
+
+.karte-fahrplan li p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.backbus-karte button {
+  min-block-size: 2rem;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.karte-bus {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.karte-fahrplan li .karte-bus {
+  inset-block-start: 0.5rem;
+  inset-inline-start: auto;
+  inset-inline-end: calc(100% + 0.5rem);
+}
