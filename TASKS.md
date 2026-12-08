@@ -14,7 +14,7 @@ Die koordinierende Person trägt bei Vergabe einen Namen in die letzte Spalte ei
 | [06 · Teigküche](docs/aufgaben/06-teigkueche.md) | Drei Missionen zu Struktur und Formatierung | Sofort. | erledigt |
 | [07 · Vorratskammer](docs/aufgaben/07-vorratskammer.md) | Drei Missionen zur Namenswahl | Sofort. | erledigt |
 | [08 · Rezeptbuch](docs/aufgaben/08-rezeptbuch.md) | Drei Missionen zu Kommentaren und Javadoc | Sofort. | offen |
-| [09 · Ofenaufgaben Struktur](docs/aufgaben/09-ofen-struktur.md) | 17 kurze Strukturaufgaben | Sofort. | offen |
+| [09 · Ofenaufgaben Struktur](docs/aufgaben/09-ofen-struktur.md) | 17 kurze Strukturaufgaben | Sofort. | erledigt |
 | [10 · Ofenaufgaben Namen](docs/aufgaben/10-ofen-namen.md) | 17 kurze Namensaufgaben | Sofort. | offen |
 | [11 · Ofenaufgaben Dokumentation](docs/aufgaben/11-ofen-doku.md) | 16 kurze Dokumentationsaufgaben | Sofort. | offen |
 | [12 · Ofen](docs/aufgaben/12-ofen.md) | Fünfminütige Runde, Kekswertung und Neustart | Sofort mit Beispieldaten. Integration mit 01–05 und 09–11. | offen |
