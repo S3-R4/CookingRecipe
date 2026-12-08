@@ -13,7 +13,7 @@ Die koordinierende Person trägt bei Vergabe einen Namen in die letzte Spalte ei
 | [05 · Karte](docs/aufgaben/05-karte.md) | Drei Routen, Bus, Freischaltung und Inventar | Sofort anhand der Schnittstellen. Gesamtroute nach 01–04, 06–08 und 12. | erledigt |
 | [06 · Teigküche](docs/aufgaben/06-teigkueche.md) | Drei Missionen zu Struktur und Formatierung | Sofort. | erledigt |
 | [07 · Vorratskammer](docs/aufgaben/07-vorratskammer.md) | Drei Missionen zur Namenswahl | Sofort. | erledigt |
-| [08 · Rezeptbuch](docs/aufgaben/08-rezeptbuch.md) | Drei Missionen zu Kommentaren und Javadoc | Sofort. | offen |
+| [08 · Rezeptbuch](docs/aufgaben/08-rezeptbuch.md) | Drei Missionen zu Kommentaren und Javadoc | Sofort. | erledigt, in Firefox geprüft |
 | [09 · Ofenaufgaben Struktur](docs/aufgaben/09-ofen-struktur.md) | 17 kurze Strukturaufgaben | Sofort. | erledigt |
 | [10 · Ofenaufgaben Namen](docs/aufgaben/10-ofen-namen.md) | 17 kurze Namensaufgaben | Sofort. | erledigt |
 | [11 · Ofenaufgaben Dokumentation](docs/aufgaben/11-ofen-doku.md) | 16 kurze Dokumentationsaufgaben | Sofort. | umgesetzt, Browserabnahme offen |
