@@ -1,0 +1,12 @@
+# 05 · Backbus, Stationen und Zutaten
+
+**Auftrag.** Gestalte drei aufeinanderfolgende Karten für eine deutsche 11. Klasse. Nach Wahl einer erreichbaren Station fährt der eigene Backbus dorthin und die Lernmission beginnt. Erfolge öffnen Stationen und liefern Zutaten für den Ofen.
+
+**Deine Dateien:** `spiel/karte.js`, `spiel/karte.css`. Mit drei Testarrays und Ersatzfunktionen sofort umsetzbar. Für das Zusammenspiel brauchst du Einstieg (01), Aufgabenansicht (02), Fortschritt (04), die drei Karteninhalte (06–08) und Ofen (12).
+
+- `Backbus.zeigeKarte()` zeichnet in `#ansicht` die drei Routen Teigküche, Vorratskammer und Rezeptbuch. Schließe oder leere `#aufgabe` bei Rückkehr. `#begleitung` bleibt erhalten. Daten sind `Backbus.karten.struktur`, `.namen`, `.doku`, je drei Missionen in Lernreihenfolge mit `id` und `titel`.
+- Beginne bei der ersten Karte. Eine Station ist zugänglich, wenn alle früheren Stationen der Gesamtroute in `Backbus.geloest` (Set von IDs) liegen. Erledigte Stationen bleiben spielbar. Zeige jeder Station Titel, Schwierigkeit (ein bis drei Sterne gemäß Position **innerhalb** der Karte) und Zustand als Text. Ein bereits abgeschlossenes Gebiet bleibt zum Wiederholen erreichbar.
+- Eine Tastatur oder Maus wählt eine Haltestelle. Zeige die Busfahrt kurz sichtbar, bei reduzierter Bewegung direkt die Ankunft. Verhindere doppeltes Starten und räume die Stationsknöpfe vor dem Missionsbeginn aus `#ansicht`. Übergib das vollständige Missionsobjekt an `Backbus.zeigeAufgabe(mission, beiErfolg)`. Bei „Weiter“ ruft `beiErfolg` genau einmal `Backbus.abschliessen(mission.id)` und anschließend `Backbus.zeigeKarte()` auf.
+- Leite alle Belohnungen aus den eindeutigen abgeschlossenen IDs ab. Pro Karte gibt Station zwei Streusel und Station drei Schokostückchen plus die Grundzutat (Mehl, Butter bzw. Zucker). Zeige den Vorrat und den Grund für gesperrte Stationen. Sobald alle drei Zutaten vorliegen, öffnet „Zum Ofen“ den Aufruf `Backbus.starteOfen()`.
+
+**Abnahme.** Teste mit neun eindeutigen Missionen. Zunächst ist nur die erste Station spielbar. Ein Abbruch vor dem Erfolgsrückruf verändert den Vorrat nicht. Nach Station drei sind genau Mehl, einmal Streusel und einmal Schokostückchen sichtbar sowie die erste Station der nächsten Karte offen. Eine Wiederholung lässt den Vorrat gleich. Nach neun Erfolgen sind alle Zutaten und der Ofen zugänglich. Prüfe eine komplette Auswahl per Tastatur.
