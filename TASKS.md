@@ -16,7 +16,7 @@ Die koordinierende Person trägt bei Vergabe einen Namen in die letzte Spalte ei
 | [08 · Rezeptbuch](docs/aufgaben/08-rezeptbuch.md) | Drei Missionen zu Kommentaren und Javadoc | Sofort. | offen |
 | [09 · Ofenaufgaben Struktur](docs/aufgaben/09-ofen-struktur.md) | 17 kurze Strukturaufgaben | Sofort. | erledigt |
 | [10 · Ofenaufgaben Namen](docs/aufgaben/10-ofen-namen.md) | 17 kurze Namensaufgaben | Sofort. | erledigt |
-| [11 · Ofenaufgaben Dokumentation](docs/aufgaben/11-ofen-doku.md) | 16 kurze Dokumentationsaufgaben | Sofort. | offen |
+| [11 · Ofenaufgaben Dokumentation](docs/aufgaben/11-ofen-doku.md) | 16 kurze Dokumentationsaufgaben | Sofort. | umgesetzt, Browserabnahme offen |
 | [12 · Ofen](docs/aufgaben/12-ofen.md) | Fünfminütige Runde, Kekswertung und Neustart | Sofort mit Beispieldaten. Integration mit 01–05 und 09–11. | offen |
 | [13 · Datenprüfung](docs/aufgaben/13-datenpruefung.md) | Automatischer Test der sechs Inhaltspakete | Nach 06–11 gegen die fertigen Pakete prüfen. | offen |
 | [14 · Browserabnahme](docs/aufgaben/14-browserabnahme.md) | Offline-Spiel in drei Browsern durchspielen und Befunde festhalten | Nach 01–13. | offen |
