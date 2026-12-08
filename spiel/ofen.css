@@ -1,0 +1,16 @@
+.backbus-ofen button {
+  min-block-size: 2rem;
+  margin-inline-end: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+
+.backbus-ofen [role='timer'] {
+  font-variant-numeric: tabular-nums;
+}
+
+.ofen-gebaeck {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
