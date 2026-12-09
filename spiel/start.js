@@ -16,6 +16,14 @@
   };
 
   ansicht.innerHTML = `
+    <div class="start-strasse" aria-hidden="true">
+      <div class="start-bus-spur">
+        <div class="start-bus">
+          <span class="start-bus-rad"></span>
+          <span class="start-bus-rad"></span>
+        </div>
+      </div>
+    </div>
     <h2>Deine erste Java-Methode</h2>
     <p>Eine Methode bündelt Anweisungen. Diese Methode verdoppelt eine Zahl.</p>
     <pre class="java-block"><code>int verdopple(int menge) {

@@ -81,6 +81,98 @@ main {
   flex: none;
 }
 
+.start-strasse {
+  position: relative;
+  overflow: hidden;
+  block-size: clamp(6.5rem, 17vw, 10rem);
+  border: 1px solid #799a89;
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(circle at 78% 24%, #fff0bd 0 0.9rem, transparent 0.96rem),
+    radial-gradient(ellipse at 74% 112%, #8db9a2 0 50%, transparent 51%),
+    radial-gradient(ellipse at 14% 104%, #a9cab1 0 51%, transparent 52%),
+    linear-gradient(#b3d9d4, #e1efda);
+}
+
+.start-strasse::before {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 30%;
+  border-block-start: 0.25rem solid #e6d9bb;
+  background: repeating-linear-gradient(90deg, #efdeaf 0 1.5rem, transparent 1.5rem 3.25rem)
+    center 72% / auto 0.14rem repeat-x #384b50;
+  content: '';
+}
+
+.start-bus-spur {
+  position: absolute;
+  inset: auto 0.9rem 24% 0;
+}
+
+.start-bus {
+  position: relative;
+  inline-size: clamp(6.5rem, 22%, 9rem);
+  aspect-ratio: 2.45;
+  margin-inline-start: auto;
+  border: 0.12rem solid #1f4742;
+  border-radius: 0.65rem 1.1rem 0.25rem 0.25rem;
+  background: linear-gradient(#57998a, #397d72 62%, #f5dfac 62% 70%, #397d72 70%);
+  box-shadow: inset -0.3rem 0 #2a5c55;
+}
+
+.start-bus::before {
+  position: absolute;
+  inset: 14% 9% 45% 7%;
+  border: 1px solid #2a5c55;
+  border-radius: 0.2rem 0.65rem 0.2rem 0.2rem;
+  background: repeating-linear-gradient(90deg, transparent 0 22%, #397d72 22% 25%),
+    linear-gradient(160deg, #e1f4e8 0 24%, #a7d6d3 25% 80%, #7aadb5 81%);
+  content: '';
+}
+
+.start-bus::after {
+  position: absolute;
+  inset: auto 0.08rem 17% auto;
+  inline-size: 0.3rem;
+  block-size: 0.32rem;
+  border-radius: 0.1rem;
+  background: #ffe599;
+  content: '';
+}
+
+.start-bus-rad {
+  position: absolute;
+  inset: auto auto -0.4rem 14%;
+  inline-size: 0.9rem;
+  aspect-ratio: 1;
+  border: 0.18rem solid #202f32;
+  border-radius: 50%;
+  background: conic-gradient(#dbe7db 0 25%, #819691 25% 50%, #dbe7db 50% 75%, #819691 75%);
+}
+
+.start-bus-rad:last-child {
+  inset-inline: auto 12%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .start-bus-spur {
+    animation: start-bus-fahrt 4s cubic-bezier(0.2, 0.55, 0.35, 1) both;
+  }
+
+  .start-bus-rad {
+    animation: start-bus-rollen 4s cubic-bezier(0.2, 0.55, 0.35, 1);
+  }
+}
+
+@keyframes start-bus-fahrt {
+  from { translate: -100% 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes start-bus-rollen {
+  to { rotate: 8turn; }
+}
+
 .java-block {
   padding: clamp(0.65rem, 3vw, 1rem);
   border: 1px solid #40636d;
