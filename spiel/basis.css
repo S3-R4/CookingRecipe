@@ -25,9 +25,57 @@ main {
   grid-column: 1;
 }
 
-#begleitung {
+.seitenleiste {
   grid-column: 2;
   grid-row: 1 / span 2;
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+@media (min-width: 46.01rem) and (min-height: 36rem) {
+  .seitenleiste {
+    position: sticky;
+    inset-block-start: 1rem;
+  }
+}
+
+.lernhilfe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(50%, 7.125rem);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid #a6c1b6;
+  border-radius: 0.85rem;
+  background: #edf5ee;
+  color: #244e46;
+}
+
+.lernhilfe h2 {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.lernhilfe p {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.lernhilfe img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.lernhilfe .knopf-link {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.lernhilfe svg {
+  flex: none;
 }
 
 .java-block {
@@ -52,7 +100,8 @@ code {
   font-size: 1rem;
 }
 
-button {
+button,
+.knopf-link {
   --knopf-hub: 1px;
   --knopf-flaeche: #fffdf6;
   --knopf-hover: #e8f4ec;
@@ -78,6 +127,11 @@ button {
   transition: background-color 140ms, box-shadow 140ms, translate 140ms;
 }
 
+.knopf-link {
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
 .knopf-primaer {
   --knopf-flaeche: #245c50;
   --knopf-hover: #19493e;
@@ -94,21 +148,22 @@ button:is(:disabled, [aria-disabled='true']) {
 }
 
 @media (hover: hover) {
-  button:enabled:not([aria-disabled='true']):hover {
+  :is(button:enabled:not([aria-disabled='true']), .knopf-link):hover {
     background: var(--knopf-hover);
     box-shadow: 0 4px 8px #16273526;
     translate: 0 calc(-1 * var(--knopf-hub));
   }
 }
 
-button:enabled:not([aria-disabled='true']):active {
+:is(button:enabled:not([aria-disabled='true']), .knopf-link):active {
   background: var(--knopf-hover);
   box-shadow: inset 0 2px 4px #16273533;
   translate: 0 var(--knopf-hub);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button {
+  button,
+  .knopf-link {
     --knopf-hub: 0px;
     transition: none;
   }
@@ -177,7 +232,7 @@ button[data-symbol='gesperrt'] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #begleitung {
+  .seitenleiste {
     grid-area: auto;
     margin-block-start: 1rem;
   }

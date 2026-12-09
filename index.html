@@ -32,7 +32,24 @@
   <main>
     <div id="ansicht"></div>
     <section id="aufgabe" hidden></section>
-    <aside id="begleitung" aria-label="Steve"></aside>
+    <div class="seitenleiste">
+      <aside id="begleitung" aria-label="Steve"></aside>
+      <aside class="lernhilfe" aria-labelledby="lernhilfe-titel">
+        <div>
+          <h2 id="lernhilfe-titel">Java-Lernassistent</h2>
+          <p>Hol dir einen Tipp zu deiner Aufgabe. Du brauchst Internet.</p>
+        </div>
+        <img src="spiel/assistent-qr.svg" width="114" height="114" alt="QR-Code zum fobizz-Lernassistenten">
+        <a class="knopf-link knopf-primaer" href="https://app.fobizz.com/ai/chats/public_assistants/a8818e53-2321-40be-8536-eb89cd60a085?token=d952e9bd968807f695a5feec70e6757f"
+          target="_blank" rel="noopener noreferrer" aria-label="Lernassistent öffnen (fobizz, neuer Tab)">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 5h6v6m0-6-9 9m-2-8H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2" />
+          </svg>
+          Lernassistent öffnen
+        </a>
+      </aside>
+    </div>
   </main>
 </body>
 </html>
