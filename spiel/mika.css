@@ -8,79 +8,42 @@
 
 .mika-figur {
   position: relative;
-  inline-size: 4.5em;
-  block-size: 5.25em;
-  font-size: clamp(0.75rem, 3vw, 1rem);
+  inline-size: clamp(3.25rem, 9vw, 4.75rem);
 }
 
-.mika-figur span {
+.mika-portrait {
+  display: block;
+  inline-size: 100%;
+  border-radius: 0.6rem;
+  background: linear-gradient(150deg, #cce9df, #94c2b7);
+}
+
+.mika-herz {
   position: absolute;
+  inset-block-end: -0.15rem;
+  inset-inline-end: -0.15rem;
+  inline-size: 1.25rem;
+  filter: drop-shadow(0 1px 0 #fff8e9);
 }
 
-.mika-schuerze {
-  inset: 3.5em 0.45em 0;
-  border-radius: 1.2em 1.2em 0.4em 0.4em;
-  background: #32685e;
+.mika-mimik,
+.mika-herz-glanz {
+  display: none;
 }
 
-.mika-haar {
-  inset: 1.1em 0.35em 1.2em 0.65em;
-  border-radius: 55% 52% 25% 35%;
-  background: #472e2c;
+.mika-figur[data-stimmung='neutral'] [data-ausdruck='neutral'],
+.mika-figur[data-stimmung='hinweis'] [data-ausdruck='hinweis'],
+.mika-figur[data-stimmung='freude'] [data-ausdruck='freude'],
+.mika-figur:is([data-stimmung='hinweis'], [data-stimmung='freude']) .mika-herz-glanz {
+  display: inline;
 }
 
-.mika-gesicht {
-  inset: 1.4em 1.25em 1.65em 0.65em;
-  border-radius: 45% 45% 54% 46%;
-  background: #eab183;
+.mika-figur:is([data-stimmung='hinweis'], [data-stimmung='freude']) {
+  --herz-links: #fb172b;
 }
 
-.mika-gesicht::before {
-  position: absolute;
-  top: 0.75em;
-  left: 0.36em;
-  inline-size: 0.22em;
-  block-size: 0.29em;
-  border-radius: 50%;
-  background: #2f201e;
-  box-shadow: 0.9em 0 #2f201e;
-  content: '';
-}
-
-.mika-mund {
-  top: 1.4em;
-  left: 0.63em;
-  inline-size: 0.5em;
-  border-block-end: 0.13em solid #472421;
-  border-radius: 0 0 50% 50%;
-}
-
-.mika-figur[data-stimmung='hinweis'] .mika-mund {
-  inline-size: 0.34em;
-  block-size: 0.37em;
-  border: 0.1em solid #472421;
-  border-radius: 50%;
-}
-
-.mika-figur[data-stimmung='freude'] .mika-mund {
-  left: 0.48em;
-  inline-size: 0.85em;
-  block-size: 0.4em;
-  background: #472421;
-}
-
-.mika-muetze {
-  inset: 0.2em 0.85em 3.75em 0.55em;
-  border: 0.09em solid #736054;
-  border-radius: 55% 62% 24% 18%;
-  background: #fff8e9;
-  transform: rotate(8deg);
-}
-
-.mika-halstuch {
-  inset: 3.48em 1em 0.6em 0.8em;
-  background: #d97742;
-  clip-path: polygon(0 10%, 65% 0, 100% 30%, 59% 55%, 58% 100%, 34% 64%);
+.mika-figur[data-stimmung='freude'] {
+  --herz-rechts: #ec1427;
 }
 
 .mika-blase {
