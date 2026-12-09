@@ -89,14 +89,16 @@
   }
 
   function einzugEingabe(feld, zeilen) {
+    const editor = element('div');
+    editor.className = 'java-block aufgabe-editor';
     const ansage = element('span');
     ansage.className = 'aufgabe-einzug-ansage';
     ansage.setAttribute('role', 'status');
-    feld.append(ansage);
+    feld.append(ansage, editor);
     const pruefungen = zeilen.flatMap((zeile, index) => {
       const reihe = element('div');
       reihe.className = 'aufgabe-zeile';
-      feld.append(reihe);
+      editor.append(reihe);
       if (zeile.text === '') return [];
 
       const nummer = index + 1;
@@ -256,6 +258,7 @@
     }
     if (mission.code) {
       const ausschnitt = element('pre');
+      ausschnitt.className = 'java-block';
       const code = element('code');
       backbus.markiereJava(code, mission.code);
       ausschnitt.append(code);

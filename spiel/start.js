@@ -5,7 +5,7 @@
   ansicht.innerHTML = `
     <h2>Deine erste Java-Methode</h2>
     <p>Eine Methode bündelt Anweisungen. Diese Methode verdoppelt eine Zahl.</p>
-    <pre><code>int verdopple(int menge) {
+    <pre class="java-block"><code>int verdopple(int menge) {
     return menge * 2;
 }</code></pre>
     <p>Beim Aufruf <code>verdopple(3)</code> bekommt die Variable <code>menge</code>

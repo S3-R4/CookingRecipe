@@ -30,10 +30,19 @@ main {
   grid-row: 1 / span 2;
 }
 
-#ansicht pre {
-  padding: 1rem;
-  border-radius: 0.5rem;
-  background: #f0e8d9;
+.java-block {
+  padding: clamp(0.65rem, 3vw, 1rem);
+  border: 1px solid #40636d;
+  border-block-start: 3px solid #74b6aa;
+  border-radius: 0.65rem;
+  background:
+    radial-gradient(#eef7f51c 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(135deg, #203944, #101e2b 75%);
+  box-shadow: 0 0.3rem 0.85rem #16273526;
+  color: #eef7f5;
+}
+
+pre.java-block {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -73,27 +82,27 @@ button {
 }
 
 .java-kommentar {
-  color: #536961;
+  color: #b0bfce;
 }
 
 .java-text {
-  color: #286047;
+  color: #b2e8a6;
 }
 
 .java-literal {
-  color: #8d411b;
+  color: #ffcd91;
 }
 
 .java-typ,
 .java-schluesselwort {
-  color: #653891;
+  color: #dfc5ff;
   font-weight: 650;
 }
 
 .java-methode {
-  color: #185580;
+  color: #a4dfff;
 }
 
 .java-operator {
-  color: #713e51;
+  color: #ffb6cb;
 }

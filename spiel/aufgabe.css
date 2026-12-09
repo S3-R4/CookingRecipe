@@ -52,7 +52,6 @@
   flex: none;
 }
 
-#aufgabe pre,
 #aufgabe .aufgabe-zeile code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -65,6 +64,27 @@
   gap: 0.35rem;
   min-block-size: 1.5em;
   margin-block: 0.25rem;
+  padding: 0.2rem 0.35rem;
+}
+
+#aufgabe .aufgabe-editor {
+  padding: 0.35rem;
+}
+
+#aufgabe .aufgabe-zeile > span:first-child {
+  color: #b0bfce;
+  font-variant-numeric: tabular-nums;
+}
+
+#aufgabe .aufgabe-zeile button {
+  border: 1px solid #637d89;
+  border-radius: 0.3rem;
+  background: #263d4a;
+  color: #eef7f5;
+}
+
+#aufgabe .aufgabe-zeile button:focus-visible {
+  outline-color: #bcecff;
 }
 
 #aufgabe button {
@@ -90,15 +110,15 @@
   overflow-wrap: anywhere;
 }
 
-#aufgabe .aufgabe-fehler,
-#aufgabe .aufgabe-zeile[data-korrektur] {
+#aufgabe .aufgabe-fehler {
   border-color: #b57445;
   background: #fff0dc;
 }
 
 #aufgabe .aufgabe-zeile[data-korrektur] {
   border-radius: 0.35rem;
-  box-shadow: inset 0 0 0 1px #b57445;
+  background: #402d2f;
+  box-shadow: inset 0 0 0 1px #ca8d76;
 }
 
 #aufgabe .aufgabe-hinweis {
@@ -111,6 +131,7 @@
 #aufgabe .aufgabe-zeile .aufgabe-hinweis {
   grid-column: 2 / -1;
   padding-inline-end: 0.35rem;
+  color: #ffcfad;
 }
 
 #aufgabe .aufgabe-zeile[data-korrektur="links"] button:first-of-type,
@@ -127,6 +148,11 @@
   box-shadow: inset 0 0 0 1px #6c9878;
 }
 
+#aufgabe .aufgabe-zeile.aufgabe-richtig {
+  background: #203c36;
+  box-shadow: inset 0 0 0 1px #83bc9e;
+}
+
 #aufgabe .aufgabe-option.aufgabe-richtig {
   border-color: #34794b;
   background: #cef0d5;
@@ -140,6 +166,10 @@
 
 #aufgabe .aufgabe-richtig > .aufgabe-hinweis {
   color: #29553a;
+}
+
+#aufgabe .aufgabe-zeile.aufgabe-richtig > .aufgabe-hinweis {
+  color: #b2e8a6;
 }
 
 #aufgabe .aufgabe-erfolg {
@@ -162,7 +192,8 @@
 }
 
 #aufgabe .aufgabe-einzug-hinzu {
-  background: #8bd19f;
+  background: #3a7659;
+  box-shadow: inset 0 -0.18em #a9efbe;
 }
 
 #aufgabe .aufgabe-einzug-code::after {
@@ -173,7 +204,7 @@
   inset-inline-start: var(--einzug-aktuell, 0ch);
   inline-size: min(var(--einzug-entfernt, 0ch), max(0px, 100% - var(--einzug-aktuell, 0ch)));
   block-size: 0.19em;
-  background: #ce5047;
+  background: repeating-linear-gradient(90deg, #ff9a97 0 0.4em, transparent 0.4em 0.55em);
   pointer-events: none;
 }
 
