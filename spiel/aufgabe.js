@@ -237,12 +237,22 @@
     const auftrag = element('p', mission.auftrag);
     host.replaceChildren(titel, auftrag);
     if (beiVerlassen) {
-      const zurKueche = element('button', 'Zur Küche');
+      const kopf = element('div');
+      kopf.className = 'aufgabe-kopf';
+      const zurKueche = element('button');
       zurKueche.type = 'button';
+      zurKueche.className = 'aufgabe-zur-kueche';
+      zurKueche.innerHTML = `
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5m7 7-7-7 7-7" />
+        </svg>
+        Zur Küche`;
       zurKueche.addEventListener('click', () => {
         if (!host.hidden && host.contains(form)) beiVerlassen(geloest);
       }, { once: true });
-      titel.after(zurKueche);
+      titel.replaceWith(kopf);
+      kopf.append(titel, zurKueche);
     }
     if (mission.code) {
       const ausschnitt = element('pre');

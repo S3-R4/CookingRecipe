@@ -2,6 +2,32 @@
   min-inline-size: 0;
 }
 
+#aufgabe .aufgabe-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 1.25rem;
+}
+
+#aufgabe .aufgabe-kopf h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#aufgabe .aufgabe-zur-kueche {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.75rem;
+  margin-inline-start: auto;
+  padding: 0.35rem 0.625rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: #e7f2e7;
+  color: #244e46;
+}
+
 #aufgabe fieldset {
   min-inline-size: 0;
   margin: 0 0 1rem;
