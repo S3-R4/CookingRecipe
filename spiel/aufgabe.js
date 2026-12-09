@@ -8,30 +8,88 @@
   }
 
   function wahlEingabe(feld, optionen) {
-    const antworten = optionen.map((option) => {
-      const beschriftung = element('label', option.text);
+    const auswahlHinweis = element('p', 'Wähle eine Antwort aus und klicke dann auf „Prüfen“.');
+    auswahlHinweis.id = 'aufgabe-auswahl-hinweis';
+    auswahlHinweis.className = 'aufgabe-hinweis';
+    auswahlHinweis.hidden = true;
+    feld.append(auswahlHinweis);
+
+    const antworten = optionen.map((option, index) => {
+      const zeile = element('div');
+      zeile.className = 'aufgabe-option';
+      const beschriftung = element('label');
       const antwort = element('input');
       antwort.type = 'radio';
       antwort.name = 'antwort';
-      beschriftung.prepend(antwort);
-      feld.append(beschriftung);
-      return antwort;
+      const hinweis = element('p', `Noch nicht richtig. ${option.feedback}`);
+      hinweis.id = `aufgabe-option-hinweis-${index + 1}`;
+      hinweis.className = 'aufgabe-hinweis';
+      hinweis.hidden = true;
+      beschriftung.append(antwort, element('span', option.text));
+      zeile.append(beschriftung, hinweis);
+      feld.append(zeile);
+      return { antwort, hinweis, option, zeile };
     });
+    let markiert;
+    const ersteAntwort = antworten[0].antwort;
+
+    function entferneHinweis() {
+      if (!auswahlHinweis.hidden) {
+        auswahlHinweis.hidden = true;
+        ersteAntwort.removeAttribute('aria-describedby');
+      }
+      if (markiert) {
+        markiert.antwort.removeAttribute('aria-invalid');
+        markiert.antwort.removeAttribute('aria-describedby');
+        markiert.zeile.classList.remove('aufgabe-fehler');
+        markiert.hinweis.hidden = true;
+        markiert = undefined;
+      }
+    }
+
+    feld.addEventListener('change', entferneHinweis);
 
     return function pruefeWahl() {
-      const option = optionen[antworten.findIndex((antwort) => antwort.checked)];
-      if (!option) return { hinweis: 'Wähle zuerst eine Antwort aus.' };
-      if (!option.richtig) return { hinweis: option.feedback };
-      return { feedback: option.feedback };
+      entferneHinweis();
+      const gewaehlt = antworten.find(({ antwort }) => antwort.checked);
+      if (!gewaehlt) {
+        auswahlHinweis.hidden = false;
+        ersteAntwort.setAttribute('aria-describedby', auswahlHinweis.id);
+        return { fokus: ersteAntwort, hinweis: auswahlHinweis.textContent };
+      }
+      if (gewaehlt.option.richtig) return { feedback: gewaehlt.option.feedback };
+
+      markiert = gewaehlt;
+      const { antwort, hinweis, zeile } = gewaehlt;
+      zeile.classList.add('aufgabe-fehler');
+      hinweis.hidden = false;
+      antwort.setAttribute('aria-invalid', 'true');
+      antwort.setAttribute('aria-describedby', hinweis.id);
+      return { fokus: antwort, hinweis: 'Unter deiner Antwort findest du einen Tipp für den nächsten Versuch.' };
     };
   }
 
+  function einzugHinweis(zeile, richtung) {
+    const text = zeile.text.trimStart();
+    let regel;
+    if (/^}\s*else\b/.test(text)) {
+      regel = 'Die Zeile mit else gehört auf die Höhe des zugehörigen if.';
+    } else if (text.startsWith('}')) {
+      regel = 'Richte die schließende Klammer an der Zeile aus, die den Block öffnet.';
+    } else if (zeile.soll === 0) {
+      regel = 'Diese Zeile steht außerhalb der geschweiften Klammern und beginnt ganz links.';
+    } else {
+      regel = 'Rücke diese Zeile eine Stufe tiefer ein als den Kopf des Blocks, in dem sie steht.';
+    }
+    return `Rücke die Zeile weiter nach ${richtung === 'rechts' ? 'rechts (→)' : 'links (←)'}. ${regel}`;
+  }
+
   function einzugEingabe(feld, zeilen) {
-    const tiefen = zeilen.map((zeile, index) => {
+    const pruefungen = zeilen.flatMap((zeile, index) => {
       const reihe = element('div');
       reihe.className = 'aufgabe-zeile';
       feld.append(reihe);
-      if (zeile.text === '') return null;
+      if (zeile.text === '') return [];
 
       const nummer = index + 1;
       const links = element('button', '←');
@@ -40,26 +98,51 @@
       links.setAttribute('aria-label', `Zeile ${nummer} eine Stufe ausrücken`);
       rechts.setAttribute('aria-label', `Zeile ${nummer} eine Stufe einrücken`);
       const code = element('code');
-      reihe.append(element('span', nummer), links, rechts, code);
+      const hinweis = element('p');
+      hinweis.id = `aufgabe-zeile-hinweis-${nummer}`;
+      hinweis.className = 'aufgabe-hinweis';
+      hinweis.hidden = true;
+      reihe.append(element('span', nummer), links, rechts, code, hinweis);
 
-      const tiefe = { wert: zeile.start };
-      function einruecken(stufe) {
-        tiefe.wert = Math.max(0, tiefe.wert + stufe);
-        code.textContent = ' '.repeat(4 * tiefe.wert) + zeile.text;
+      let tiefe = zeile.start;
+      function pruefeZeile() {
+        if (tiefe === zeile.soll) {
+          if (!hinweis.hidden) {
+            hinweis.hidden = true;
+            delete reihe.dataset.korrektur;
+            links.removeAttribute('aria-describedby');
+            rechts.removeAttribute('aria-describedby');
+          }
+          return null;
+        }
+        const richtung = tiefe < zeile.soll ? 'rechts' : 'links';
+        reihe.dataset.korrektur = richtung;
+        hinweis.textContent = einzugHinweis(zeile, richtung);
+        hinweis.hidden = false;
+        links.setAttribute('aria-describedby', hinweis.id);
+        rechts.setAttribute('aria-describedby', hinweis.id);
+        return richtung === 'rechts' ? rechts : links;
       }
+
+      function einruecken(stufe) {
+        tiefe = Math.max(0, tiefe + stufe);
+        code.textContent = ' '.repeat(4 * tiefe) + zeile.text;
+        if (!hinweis.hidden) pruefeZeile();
+      }
+
       links.addEventListener('click', () => einruecken(-1));
       rechts.addEventListener('click', () => einruecken(1));
       einruecken(0);
-      return tiefe;
+      return [pruefeZeile];
     });
 
     return function pruefeEinzug() {
-      const fehler = tiefen.findIndex((tiefe, index) => tiefe && tiefe.wert !== zeilen[index].soll);
-      if (fehler === -1) return {};
-      return {
-        hinweis: `Prüfe Zeile ${fehler + 1}. Schau an den geschweiften Klammern nach, ` +
-          'zu welchem Block sie gehört.',
-      };
+      const fehler = pruefungen.map((pruefeZeile) => pruefeZeile()).filter(Boolean);
+      if (!fehler.length) return {};
+      const hinweis = fehler.length === 1
+        ? 'Lies den Tipp an der markierten Zeile.'
+        : `Lies die Tipps an den ${fehler.length} markierten Zeilen.`;
+      return { fokus: fehler[0], hinweis };
     };
   }
 
@@ -91,6 +174,7 @@
       const ergebnis = pruefen();
       if (ergebnis.hinweis !== undefined) {
         backbus.sage(ergebnis.hinweis, 'hinweis');
+        ergebnis.fokus.focus();
         return;
       }
 
@@ -109,7 +193,8 @@
       beiRichtig?.();
     });
 
-    host.replaceChildren(titel);
+    const auftrag = element('p', mission.auftrag);
+    host.replaceChildren(titel, auftrag);
     if (mission.code) {
       const ausschnitt = element('pre');
       ausschnitt.append(element('code', mission.code));
