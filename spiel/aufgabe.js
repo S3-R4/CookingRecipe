@@ -202,7 +202,10 @@
       if (geloest || host.hidden || !host.contains(form)) return;
       const ergebnis = pruefen();
       if (ergebnis.fokus) {
-        if (!ergebnis.ohneAntwort) backbus.mikaReagiert(false);
+        if (!ergebnis.ohneAntwort && !backbus.mikaReagiert(false)) {
+          backbus.beendeSpiel();
+          return;
+        }
         ergebnis.fokus.focus();
         return;
       }

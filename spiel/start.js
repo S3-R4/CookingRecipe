@@ -2,6 +2,19 @@
   const backbus = window.Backbus;
   const ansicht = document.getElementById('ansicht');
 
+  backbus.beendeSpiel = function () {
+    const aufgabe = document.getElementById('aufgabe');
+    aufgabe.replaceChildren();
+    aufgabe.hidden = true;
+    ansicht.innerHTML = `
+      <h2 tabindex="-1">Alle Herzen verloren</h2>
+      <p>Das Spiel startet gleich von vorn.</p>
+    `;
+    ansicht.querySelector('h2').focus();
+    backbus.sage('Komm, wir versuchen’s noch mal.', 'enttaeuscht');
+    window.setTimeout(() => window.location.reload(), 2000);
+  };
+
   ansicht.innerHTML = `
     <h2>Deine erste Java-Methode</h2>
     <p>Eine Methode bündelt Anweisungen. Diese Methode verdoppelt eine Zahl.</p>

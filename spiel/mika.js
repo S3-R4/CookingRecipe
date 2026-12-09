@@ -97,6 +97,7 @@
     const reaktionen = richtig ? lob : daneben;
     const [stimmung, text] = reaktionen[Math.min(serie, reaktionen.length) - 1];
     backbus.sage(text, stimmung);
+    return halbeHerzen > 0;
   };
 
   zeigeHerzen();
