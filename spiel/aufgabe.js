@@ -179,7 +179,7 @@
     };
   }
 
-  backbus.zeigeAufgabe = function (mission, beiErfolg, beiRichtig) {
+  backbus.zeigeAufgabe = function (mission, beiErfolg, beiRichtig, beiVerlassen) {
     const host = document.getElementById('aufgabe');
     const titel = element('h2', mission.titel);
     titel.tabIndex = -1;
@@ -236,6 +236,14 @@
 
     const auftrag = element('p', mission.auftrag);
     host.replaceChildren(titel, auftrag);
+    if (beiVerlassen) {
+      const zurKueche = element('button', 'Zur Küche');
+      zurKueche.type = 'button';
+      zurKueche.addEventListener('click', () => {
+        if (!host.hidden && host.contains(form)) beiVerlassen(geloest);
+      }, { once: true });
+      titel.after(zurKueche);
+    }
     if (mission.code) {
       const ausschnitt = element('pre');
       const code = element('code');

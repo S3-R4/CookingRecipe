@@ -125,12 +125,16 @@
       if (!aktiv) return;
       beendeKarte();
       karte.remove();
-      backbus.zeigeAufgabe(mission, () => {
+      function schliesseMissionAb() {
         const wiederholt = backbus.geloest.has(mission.id);
         const index = backbus.karten[station.schluessel].indexOf(mission);
         const belohnung = ['', 'Du hast Streusel gesammelt.', `Du hast ${station.zutat} und Schokostückchen gesammelt.`][index];
         backbus.abschliessen(mission.id);
         backbus.zeigeKarte({ mission, wiederholt, belohnung });
+      }
+      backbus.zeigeAufgabe(mission, schliesseMissionAb, undefined, (geloest) => {
+        if (geloest) schliesseMissionAb();
+        else backbus.zeigeKarte();
       });
     }
 

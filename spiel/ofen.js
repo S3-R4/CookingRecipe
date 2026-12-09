@@ -119,6 +119,9 @@
           if (punkte === 5) return '+1 richtige Lösung. Dein erster Keks ist fertig!';
           if (punkte % 5 === 0) return '+1 richtige Lösung. Du hast eine Verzierung verdient!';
           return `+1 richtige Lösung. Stand: ${punkte}.`;
+        }, () => {
+          stopp();
+          backbus.zeigeKarte();
         });
       }
 
