@@ -23,8 +23,10 @@
       <span class="steve-schuerze"></span>
       <span class="steve-haar"></span>
       <span class="steve-gesicht">
-        <span class="steve-brille"></span>
+        <span class="steve-augen"></span>
         <span class="steve-brauen"></span>
+        <span class="steve-nase"></span>
+        <span class="steve-bart"></span>
         <span class="steve-mund"></span>
       </span>
       <span class="steve-muetze"></span>
