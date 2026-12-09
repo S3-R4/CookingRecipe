@@ -25,7 +25,7 @@
       titel,
       element('p', 'Du hast fünf Minuten. Mit fünf richtigen Lösungen backst du einen Keks. Je fünf weitere Lösungen bringen eine Verzierung.'),
       knopf('Backrunde starten', backen),
-      knopf('Zur Karte', () => backbus.zeigeKarte()),
+      knopf('Zur Küche', () => backbus.zeigeKarte()),
     );
     ansicht.replaceChildren(bereich);
     titel.focus();
@@ -40,6 +40,7 @@
         [stapel[i], stapel[j]] = [stapel[j], stapel[i]];
       }
 
+      titel.textContent = 'Backrunde läuft';
       const uhr = element('p');
       uhr.setAttribute('role', 'timer');
       const punktestand = element('p');
@@ -49,7 +50,9 @@
       const zustand = element('span');
       const gebaeck = element('p');
       gebaeck.append(symbol, zustand);
-      bereich.replaceChildren(titel, uhr, punktestand, gebaeck);
+      const ziel = element('p');
+      ziel.className = 'ofen-ziel';
+      bereich.replaceChildren(titel, uhr, punktestand, gebaeck, ziel);
 
       let punkte = 0;
       let beendet = false;
@@ -68,6 +71,10 @@
         zustand.textContent = punkte < 5
           ? 'Teig'
           : `Keks mit ${verzierungen} ${verzierungen === 1 ? 'Verzierung' : 'Verzierungen'}`;
+        const rest = 5 - (punkte % 5);
+        ziel.textContent = punkte < 5
+          ? `Bis zum fertigen Keks: noch ${rest}.`
+          : `Bis zur nächsten Verzierung: noch ${rest}.`;
       }
 
       function pruefeZeit() {
@@ -109,6 +116,9 @@
           geloest = true;
           punkte++;
           zeigeBackfortschritt();
+          if (punkte === 5) return '+1 richtige Lösung. Dein erster Keks ist fertig!';
+          if (punkte % 5 === 0) return '+1 richtige Lösung. Du hast eine Verzierung verdient!';
+          return `+1 richtige Lösung. Stand: ${punkte}.`;
         });
       }
 
@@ -123,20 +133,20 @@
         aufgabe.replaceChildren();
         aufgabe.hidden = true;
         titel.textContent = 'Dein Backergebnis';
+        const fehlen = 5 - punkte;
+        const ergebnis = element('p', fehlen > 0
+          ? (fehlen === 1
+            ? 'Zum fertigen Keks fehlt dir noch eine richtige Lösung.'
+            : `Zum fertigen Keks fehlen dir noch ${fehlen} richtige Lösungen.`)
+          : 'Dein Keks ist fertig!');
+        ergebnis.className = fehlen > 0 ? 'ofen-ergebnis ofen-ergebnis-fehlt' : 'ofen-ergebnis';
         bereich.replaceChildren(
-          titel, element('p', grund), punktestand, gebaeck,
-          knopf('Erneut backen', backbus.starteOfen),
-          knopf('Zur Karte', () => backbus.zeigeKarte()),
+          titel, element('p', grund), punktestand, gebaeck, ergebnis,
+          knopf('Neue Runde vorbereiten', backbus.starteOfen),
+          knopf('Zur Küche', () => backbus.zeigeKarte()),
         );
         titel.focus();
-        if (punkte < 5) {
-          const fehlen = 5 - punkte;
-          backbus.sage(fehlen === 1
-            ? 'Zum fertigen Keks hat dir noch eine richtige Lösung gefehlt.'
-            : `Zum fertigen Keks haben dir noch ${fehlen} richtige Lösungen gefehlt.`, 'hinweis');
-        } else {
-          backbus.sage('Dein Keks ist fertig!', 'freude');
-        }
+        backbus.sage(ergebnis.textContent, fehlen > 0 ? 'hinweis' : 'freude');
       }
     }
   };

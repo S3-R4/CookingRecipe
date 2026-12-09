@@ -222,11 +222,16 @@
       zeichne(naheStation);
     }
 
-    function frei(x, z) {
+    function hindernis(x, z) {
       const radius = .32;
-      return x >= radius && x <= breite - radius && z >= radius && z <= tiefe - radius &&
-        stationen.every((station) => Math.abs(x - station.x) >= station.b / 2 + radius ||
-          Math.abs(z - station.z) >= station.t / 2 + radius);
+      if (x < radius || x > breite - radius || z < radius || z > tiefe - radius) {
+        return 'Wand im Weg. Lauf in eine andere Richtung.';
+      }
+      if (stationen.some((station) => Math.abs(x - station.x) < station.b / 2 + radius &&
+        Math.abs(z - station.z) < station.t / 2 + radius)) {
+        return 'Arbeitsfläche im Weg. Lauf darum herum.';
+      }
+      return '';
     }
 
     function bewege(tasten, sekunden) {
@@ -238,7 +243,7 @@
         z += dz;
       }
       const laenge = Math.hypot(x, z);
-      if (!laenge) return;
+      if (!laenge || !sekunden) return;
 
       const schritt = 4.7 * sekunden / laenge;
       const dx = x * schritt;
@@ -246,10 +251,14 @@
       figur.blick = Math.atan2(dx, dz);
       const vorherX = figur.x;
       const vorherZ = figur.z;
-      if (frei(figur.x + dx, figur.z)) figur.x += dx;
-      if (frei(figur.x, figur.z + dz)) figur.z += dz;
-      figur.schritt += Math.hypot(figur.x - vorherX, figur.z - vorherZ) * 9;
+      const blockiertX = dx && hindernis(figur.x + dx, figur.z);
+      if (!blockiertX) figur.x += dx;
+      const blockiertZ = dz && hindernis(figur.x, figur.z + dz);
+      if (!blockiertZ) figur.z += dz;
+      const weg = Math.hypot(figur.x - vorherX, figur.z - vorherZ);
+      figur.schritt += weg * 9;
       aktualisiere();
+      return weg ? '' : blockiertX || blockiertZ;
     }
 
     aktualisiere();

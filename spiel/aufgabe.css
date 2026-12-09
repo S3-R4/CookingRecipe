@@ -94,3 +94,28 @@
   color: #492712;
   font-weight: bold;
 }
+
+#aufgabe .aufgabe-richtig {
+  border-radius: 0.4rem;
+  background: #e7f2e7;
+  box-shadow: inset 0 0 0 1px #6c9878;
+}
+
+#aufgabe .aufgabe-richtig > .aufgabe-hinweis {
+  color: #29553a;
+}
+
+#aufgabe .aufgabe-erfolg {
+  margin-block: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  color: #29553a;
+}
+
+#aufgabe .aufgabe-erfolg h3,
+#aufgabe .aufgabe-erfolg p {
+  margin: 0;
+}
+
+#aufgabe .aufgabe-erfolg p {
+  margin-block-start: 0.35rem;
+}

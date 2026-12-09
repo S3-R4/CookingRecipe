@@ -57,7 +57,10 @@
         ersteAntwort.setAttribute('aria-describedby', auswahlHinweis.id);
         return { fokus: ersteAntwort, hinweis: auswahlHinweis.textContent };
       }
-      if (gewaehlt.option.richtig) return { feedback: gewaehlt.option.feedback };
+      if (gewaehlt.option.richtig) {
+        gewaehlt.zeile.classList.add('aufgabe-richtig');
+        return { feedback: gewaehlt.option.feedback };
+      }
 
       markiert = gewaehlt;
       const { antwort, hinweis, zeile } = gewaehlt;
@@ -105,31 +108,45 @@
       reihe.append(element('span', nummer), links, rechts, code, hinweis);
 
       let tiefe = zeile.start;
+      let hatteFehler = false;
+
+      function zeigeHinweis(text, richtig = false) {
+        hinweis.textContent = text;
+        hinweis.hidden = !text;
+        reihe.classList.toggle('aufgabe-richtig', richtig);
+        for (const button of [links, rechts]) {
+          if (text) button.setAttribute('aria-describedby', hinweis.id);
+          else button.removeAttribute('aria-describedby');
+        }
+      }
+
       function pruefeZeile() {
         if (tiefe === zeile.soll) {
-          if (!hinweis.hidden) {
-            hinweis.hidden = true;
-            delete reihe.dataset.korrektur;
-            links.removeAttribute('aria-describedby');
-            rechts.removeAttribute('aria-describedby');
-          }
+          delete reihe.dataset.korrektur;
+          zeigeHinweis(hatteFehler ? 'Einrückung korrigiert.' : '', hatteFehler);
           return null;
         }
+        hatteFehler = true;
         const richtung = tiefe < zeile.soll ? 'rechts' : 'links';
         reihe.dataset.korrektur = richtung;
-        hinweis.textContent = einzugHinweis(zeile, richtung);
-        hinweis.hidden = false;
-        links.setAttribute('aria-describedby', hinweis.id);
-        rechts.setAttribute('aria-describedby', hinweis.id);
+        zeigeHinweis(einzugHinweis(zeile, richtung));
         return richtung === 'rechts' ? rechts : links;
       }
 
       function einruecken(stufe) {
-        tiefe = Math.max(0, tiefe + stufe);
+        if (stufe < 0 && tiefe === 0) {
+          const beiFehler = reihe.dataset.korrektur;
+          const zusatz = beiFehler ? ' ' + einzugHinweis(zeile, beiFehler) : '';
+          zeigeHinweis('Die Zeile steht schon ganz links.' + zusatz, hatteFehler && !beiFehler);
+          return;
+        }
+        tiefe += stufe;
         code.textContent = ' '.repeat(4 * tiefe) + zeile.text;
-        if (!hinweis.hidden) pruefeZeile();
+        if (hatteFehler) pruefeZeile();
+        else if (!hinweis.hidden) zeigeHinweis('');
       }
 
+      hinweis.setAttribute('aria-live', 'polite');
       links.addEventListener('click', () => einruecken(-1));
       rechts.addEventListener('click', () => einruecken(1));
       einruecken(0);
@@ -180,6 +197,17 @@
 
       geloest = true;
       feld.disabled = abgabe.disabled = true;
+      const fortschritt = beiRichtig?.();
+      if (!host.contains(form)) return;
+      const meldung = [ergebnis.feedback, mission.erfolg].filter(Boolean).join(' ');
+      const erfolg = element('section');
+      erfolg.className = 'aufgabe-erfolg aufgabe-richtig';
+      erfolg.id = 'aufgabe-erfolg';
+      erfolg.append(element('h3', 'Richtig gelöst'), element('p', meldung));
+      if (typeof fortschritt === 'string') erfolg.append(element('p', fortschritt));
+      host.append(erfolg);
+      weiter.setAttribute('aria-describedby', erfolg.id);
+
       if (mission.vorschau) {
         const vorschau = element('section');
         vorschau.className = 'aufgabe-vorschau';
@@ -188,9 +216,7 @@
       }
       host.append(weiter);
       weiter.focus();
-      const meldung = [ergebnis.feedback, mission.erfolg].filter(Boolean).join(' ');
-      backbus.sage(meldung, 'freude');
-      beiRichtig?.();
+      backbus.sage('Richtig gelöst!', 'freude');
     });
 
     const auftrag = element('p', mission.auftrag);

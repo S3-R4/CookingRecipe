@@ -29,7 +29,7 @@
     return button;
   }
 
-  backbus.zeigeKarte = function () {
+  backbus.zeigeKarte = function (abschluss) {
     const ansicht = document.getElementById('ansicht');
     const aufgabe = document.getElementById('aufgabe');
     aufgabe.replaceChildren();
@@ -87,63 +87,105 @@
     const stationTitel = element('h3');
     const status = element('p');
     status.setAttribute('role', 'status');
+    const rueckmeldung = element('p', '', 'kueche-rueckmeldung');
+    rueckmeldung.setAttribute('role', 'status');
     const aktionen = element('div', undefined, 'kueche-aktionen');
-    stationInfo.append(stationTitel, status, aktionen);
+    stationInfo.append(stationTitel, status, aktionen, rueckmeldung);
     inhalt.append(canvas, leiste);
-    karte.append(kopf, inhalt, stationInfo);
+    karte.append(kopf);
+    if (abschluss) {
+      const { mission, wiederholt, belohnung } = abschluss;
+      const fortschritt = wiederholt
+        ? `„${mission.titel}“ erneut gelöst.`
+        : [
+          `„${mission.titel}“ abgeschlossen.`,
+          belohnung,
+          ersteOffeneMission
+            ? `„${ersteOffeneMission.titel}“ ist jetzt verfügbar.`
+            : 'Der Backofen ist jetzt offen.',
+        ].filter(Boolean).join(' ');
+      const meldung = element('p', fortschritt, 'kueche-fortschritt');
+      meldung.id = 'kueche-fortschritt';
+      karte.setAttribute('aria-describedby', 'kueche-fortschritt kueche-steuerung');
+      karte.append(meldung);
+    }
+    karte.append(inhalt, stationInfo);
 
     let interaktion;
     let aktiv = true;
-    function starteMission(mission) {
+    function melde(text) {
+      if (text !== rueckmeldung.textContent) rueckmeldung.textContent = text;
+    }
+
+    function starteMission(mission, station) {
       if (!aktiv) return;
       beendeKarte();
       karte.remove();
       backbus.zeigeAufgabe(mission, () => {
+        const wiederholt = backbus.geloest.has(mission.id);
+        const index = backbus.karten[station.schluessel].indexOf(mission);
+        const belohnung = ['', 'Du hast Streusel gesammelt.', `Du hast ${station.zutat} und Schokostückchen gesammelt.`][index];
         backbus.abschliessen(mission.id);
-        backbus.zeigeKarte();
+        backbus.zeigeKarte({ mission, wiederholt, belohnung });
       });
     }
 
     function zeigeStation(station) {
       if (aktionen.contains(document.activeElement)) karte.focus({ preventScroll: true });
       aktionen.replaceChildren();
-      interaktion = undefined;
+      melde('');
       if (!station) {
         stationTitel.textContent = 'Zwischen den Stationen';
         status.textContent = 'Lauf zur farbigen Matte vor einer Station.';
+        interaktion = () => melde('Keine Station in Reichweite. Lauf näher an eine Matte heran.');
         return;
       }
 
       stationTitel.textContent = station.name;
       if (!station.schluessel) {
-        if (hatZutaten) {
-          status.textContent = 'Alle Zutaten sind da.';
-          interaktion = () => {
-            beendeKarte();
-            backbus.starteOfen();
-          };
-          aktionen.append(knopf('Zum Ofen', interaktion));
-        } else {
-          status.textContent = 'Gesperrt. Sammle zuerst Mehl, Butter und Zucker.';
-        }
+        const fehlen = stationen.flatMap(({ zutat }) => zutat && !grundzutaten.includes(zutat) ? [zutat] : []);
+        status.textContent = hatZutaten
+          ? 'Alle Zutaten sind da. Öffne den Backofen mit Enter.'
+          : `Gesperrt. Im Vorrat fehlen noch ${fehlen.join(', ')}.`;
+        interaktion = () => {
+          if (!hatZutaten) {
+            melde(`Der Backofen bleibt zu. Sammle zuerst ${fehlen.join(', ')} an den Stationen.`);
+            return;
+          }
+          beendeKarte();
+          backbus.starteOfen();
+        };
+        const ofenKnopf = knopf('Zum Ofen', interaktion);
+        if (!hatZutaten) ofenKnopf.setAttribute('aria-disabled', 'true');
+        aktionen.append(ofenKnopf);
         return;
       }
 
       const missionen = backbus.karten[station.schluessel];
       const erledigt = missionen.filter((mission) => backbus.geloest.has(mission.id)).length;
       const verfuegbar = missionen.filter((mission) => zugaenglich.has(mission.id));
-      if (!verfuegbar.length) {
-        status.textContent = `Gesperrt. Schließe zuerst „${ersteOffeneMission.titel}“ ab.`;
+      const sperrgrund = ersteOffeneMission
+        ? `Schließe zuerst „${ersteOffeneMission.titel}“ ab.`
+        : '';
+      const naechste = verfuegbar.find((mission) => !backbus.geloest.has(mission.id)) || verfuegbar[0];
+      interaktion = () => {
+        if (naechste) starteMission(naechste, station);
+        else melde(`Diese Station ist noch gesperrt. ${sperrgrund}`);
+      };
+      if (!naechste) {
+        status.textContent = `Gesperrt. ${sperrgrund}`;
         return;
       }
-
-      status.textContent = `${erledigt} von ${missionen.length} Aufgaben abgeschlossen.`;
-      const naechste = verfuegbar.find((mission) => !backbus.geloest.has(mission.id)) || verfuegbar[0];
-      interaktion = () => starteMission(naechste);
+      const aktion = backbus.geloest.has(naechste.id) ? 'wiederholen' : 'starten';
+      status.textContent = `${erledigt} von ${missionen.length} Aufgaben abgeschlossen. Enter: „${naechste.titel}“ ${aktion}.`;
       for (const [index, mission] of missionen.entries()) {
-        const button = knopf(mission.titel, () => starteMission(mission));
-        button.disabled = !zugaenglich.has(mission.id);
-        const zustand = button.disabled ? 'Gesperrt' : backbus.geloest.has(mission.id) ? 'Abgeschlossen' : 'Spielbar';
+        const gesperrt = !zugaenglich.has(mission.id);
+        const button = knopf(mission.titel, () => {
+          if (gesperrt) melde(`„${mission.titel}“ ist noch gesperrt. ${sperrgrund}`);
+          else starteMission(mission, station);
+        });
+        if (gesperrt) button.setAttribute('aria-disabled', 'true');
+        const zustand = gesperrt ? 'Gesperrt' : backbus.geloest.has(mission.id) ? 'Abgeschlossen' : 'Spielbar';
         const sternzahl = index + 1;
         const details = element('span', `${sternzahl} ${sternzahl === 1 ? 'Stern' : 'Sterne'} · ${zustand}`);
         button.append(details);
@@ -160,17 +202,26 @@
     const bewegung = () => new Set([...tasten, ...zeiger.values()]);
     let bild;
     let vorigesBild;
+    let letztesHindernis;
+
+    function bewege(tasten, sekunden) {
+      const hindernis = kueche.bewege(tasten, sekunden);
+      if (hindernis === undefined) return;
+      if (hindernis) melde(hindernis);
+      else if (letztesHindernis === rueckmeldung.textContent) melde('');
+      letztesHindernis = hindernis;
+    }
 
     function aktualisiere(zeit) {
       const sekunden = Math.max(0, Math.min((zeit - vorigesBild) / 1000, .04));
       vorigesBild = zeit;
-      kueche.bewege(bewegung(), sekunden);
+      bewege(bewegung(), sekunden);
       bild = requestAnimationFrame(aktualisiere);
     }
 
     function beginneLaufen() {
       if (bild !== undefined) return;
-      kueche.bewege(bewegung(), .045);
+      bewege(bewegung(), .045);
       vorigesBild = performance.now();
       bild = requestAnimationFrame(aktualisiere);
     }
@@ -203,7 +254,7 @@
         beginneLaufen();
       } else if (event.key === 'Enter' && event.target === karte && !event.repeat) {
         event.preventDefault();
-        interaktion?.();
+        interaktion();
       }
     });
     window.addEventListener('keyup', (event) => {
@@ -217,7 +268,7 @@
 
     for (const [taste, symbol, name] of pfeile) {
       const button = knopf(symbol, (event) => {
-        if (event.detail === 0) kueche.bewege([taste], .1);
+        if (event.detail === 0) bewege([taste], .1);
       });
       button.setAttribute('aria-label', `Nach ${name.toLowerCase()} laufen`);
       button.addEventListener('pointerdown', (event) => {

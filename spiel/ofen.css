@@ -14,3 +14,17 @@
   font-size: 1.5rem;
   overflow-wrap: anywhere;
 }
+
+.ofen-ziel,
+.ofen-ergebnis {
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 0.22rem solid currentColor;
+  border-radius: 0.3rem;
+  background: #e7f2e7;
+  color: #29553a;
+}
+
+.ofen-ergebnis-fehlt {
+  background: #fff0dc;
+  color: #763c20;
+}
