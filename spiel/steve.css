@@ -53,15 +53,15 @@
 }
 
 .steve-augen {
-  inset: 0.85em 0.43em auto;
-  block-size: 0.37em;
+  inset: 0.82em 0.37em auto;
+  block-size: 0.47em;
 }
 
 .steve-augen::before,
 .steve-augen::after {
   position: absolute;
   inset-block: 0;
-  inline-size: 0.69em;
+  inline-size: 0.88em;
   content: '';
 }
 
@@ -76,7 +76,7 @@
 }
 
 .steve-nase {
-  inset: 1.13em 1.3em auto 1.25em;
+  inset: 1.20em 1.3em auto 1.25em;
   block-size: 0.45em;
   background: #f9ccaa;
   box-shadow: inset -0.15em -0.11em #d49b7b;
@@ -85,7 +85,7 @@
 .steve-bart {
   inset: auto 0.32em 0.16em;
   block-size: 0.81em;
-  background: linear-gradient(to right, #87583d 65%, #754a36 65%);
+  background: linear-gradient(to right, #bf8d6a 65%, #ac795b 65%);
   clip-path: polygon(0 0, 19% 0, 19% 31%, 76% 31%, 76% 6%, 100% 6%, 100% 75%, 83% 75%, 83% 100%, 16% 100%, 16% 78%, 0 78%);
 }
 
@@ -93,9 +93,9 @@
   top: 1.95em;
   left: 50%;
   translate: -50% 0;
-  inline-size: 0.5em;
-  block-size: 0.14em;
-  background: #422921;
+  inline-size: 0.63em;
+  block-size: 0.21em;
+  background: #302025;
 }
 
 .steve-figur[data-stimmung='hinweis'] .steve-mund {
@@ -104,8 +104,8 @@
 }
 
 .steve-figur[data-stimmung='freude'] .steve-mund {
-  inline-size: 0.77em;
-  block-size: 0.28em;
+  inline-size: 0.84em;
+  block-size: 0.34em;
   clip-path: polygon(0 0, 100% 0, 100% 55%, 79% 55%, 79% 100%, 21% 100%, 21% 55%, 0 55%);
 }
 
@@ -161,7 +161,7 @@
   top: 1.88em;
   inline-size: 1em;
   block-size: 0.43em;
-  background: linear-gradient(#fff4d8 35%, #4a2d32 35%);
+  background: linear-gradient(#fff4d8 35%, #302025 35%);
   clip-path: polygon(0 0, 100% 0, 100% 64%, 82% 64%, 82% 100%, 18% 100%, 18% 64%, 0 64%);
 }
 
