@@ -55,7 +55,7 @@
       if (!gewaehlt) {
         auswahlHinweis.hidden = false;
         ersteAntwort.setAttribute('aria-describedby', auswahlHinweis.id);
-        return { fokus: ersteAntwort, hinweis: auswahlHinweis.textContent };
+        return { fokus: ersteAntwort, ohneAntwort: true };
       }
       const { antwort, hinweis, option, zeile } = gewaehlt;
       hinweis.textContent = `${option.richtig ? 'Richtig.' : 'Noch nicht richtig.'} ${option.feedback}`;
@@ -69,7 +69,7 @@
       markiert = gewaehlt;
       zeile.classList.add('aufgabe-fehler');
       antwort.setAttribute('aria-invalid', 'true');
-      return { fokus: antwort, hinweis: 'Unter deiner Antwort findest du einen Tipp für den nächsten Versuch.' };
+      return { fokus: antwort };
     };
   }
 
@@ -171,11 +171,7 @@
 
     return function pruefeEinzug() {
       const fehler = pruefungen.map((pruefeZeile) => pruefeZeile()).filter(Boolean);
-      if (!fehler.length) return {};
-      const hinweis = fehler.length === 1
-        ? 'Lies den Tipp an der markierten Zeile.'
-        : `Lies die Tipps an den ${fehler.length} markierten Zeilen.`;
-      return { fokus: fehler[0], hinweis };
+      return { fokus: fehler[0] };
     };
   }
 
@@ -205,8 +201,8 @@
       event.preventDefault();
       if (geloest || host.hidden || !host.contains(form)) return;
       const ergebnis = pruefen();
-      if (ergebnis.hinweis !== undefined) {
-        backbus.sage(ergebnis.hinweis, 'hinweis');
+      if (ergebnis.fokus) {
+        if (!ergebnis.ohneAntwort) backbus.mikaReagiert(false);
         ergebnis.fokus.focus();
         return;
       }
@@ -231,7 +227,7 @@
       }
       host.append(weiter);
       weiter.focus();
-      backbus.sage('Richtig gelöst!', 'freude');
+      backbus.mikaReagiert(true);
     });
 
     const auftrag = element('p', mission.auftrag);
@@ -264,6 +260,6 @@
     host.append(form);
     host.hidden = false;
     titel.focus();
-    backbus.sage(mission.auftrag, 'neutral');
+    backbus.mikaWartetAufAntwort();
   };
 })();

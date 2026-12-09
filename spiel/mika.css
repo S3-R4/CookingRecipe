@@ -110,3 +110,120 @@
   margin: 0.15rem 0 0;
   white-space: pre-wrap;
 }
+
+.mika-figur[data-stimmung='begeistert'] .mika-mund {
+  left: 0.4em;
+  inline-size: 1em;
+  block-size: 0.55em;
+  border-radius: 0 0 65% 65%;
+  background: #472421;
+}
+
+.mika-figur[data-stimmung='enttaeuscht'] .mika-mund,
+.mika-figur[data-stimmung='genervt'] .mika-mund,
+.mika-figur[data-stimmung='wuetend'] .mika-mund {
+  top: 1.59em;
+  block-size: 0.32em;
+  border: 0;
+  border-block-start: 0.13em solid #472421;
+  border-radius: 55% 55% 0 0;
+}
+
+.mika-figur[data-stimmung='genervt'] .mika-brauen::before,
+.mika-figur[data-stimmung='genervt'] .mika-brauen::after,
+.mika-figur[data-stimmung='wuetend'] .mika-brauen::before,
+.mika-figur[data-stimmung='wuetend'] .mika-brauen::after {
+  position: absolute;
+  top: 0.57em;
+  inline-size: 0.4em;
+  block-size: 0.13em;
+  border-radius: 0.03em;
+  background: #472421;
+  content: '';
+}
+
+.mika-figur[data-stimmung='genervt'] .mika-brauen::before,
+.mika-figur[data-stimmung='wuetend'] .mika-brauen::before {
+  left: 0.26em;
+  transform: rotate(18deg);
+}
+
+.mika-figur[data-stimmung='genervt'] .mika-brauen::after,
+.mika-figur[data-stimmung='wuetend'] .mika-brauen::after {
+  left: 1.17em;
+  transform: rotate(-18deg);
+}
+
+.mika-figur[data-stimmung='genervt'] .mika-brauen,
+.mika-figur[data-stimmung='wuetend'] .mika-brauen {
+  inset: 0;
+}
+
+.mika-figur[data-stimmung='wuetend'] .mika-gesicht {
+  background: #ed977c;
+}
+
+.mika-herzsymbole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.45rem 0 0 0.15rem;
+}
+
+.mika-herz {
+  --form: polygon(
+    0% 18.18%, 7.69% 18.18%, 7.69% 9.09%, 15.38% 9.09%, 15.38% 0%,
+    38.46% 0%, 38.46% 9.09%, 46.15% 9.09%, 46.15% 18.18%, 53.85% 18.18%,
+    53.85% 9.09%, 61.54% 9.09%, 61.54% 0%, 84.62% 0%, 84.62% 9.09%,
+    92.31% 9.09%, 92.31% 18.18%, 100% 18.18%, 100% 45.45%, 92.31% 45.45%,
+    92.31% 54.55%, 84.62% 54.55%, 84.62% 63.64%, 76.92% 63.64%, 76.92% 72.73%,
+    69.23% 72.73%, 69.23% 81.82%, 61.54% 81.82%, 61.54% 90.91%, 53.85% 90.91%,
+    53.85% 100%, 46.15% 100%, 46.15% 90.91%, 38.46% 90.91%, 38.46% 81.82%,
+    30.77% 81.82%, 30.77% 72.73%, 23.08% 72.73%, 23.08% 63.64%, 15.38% 63.64%,
+    15.38% 54.55%, 7.69% 54.55%, 7.69% 45.45%, 0% 45.45%
+  );
+  --fuellung: 0%;
+  position: relative;
+  inline-size: 1.5rem;
+  block-size: 1.375rem;
+  background: #30191e;
+  clip-path: var(--form);
+  forced-color-adjust: none;
+}
+
+.mika-herz[data-fuellung='halb'] {
+  --fuellung: 50%;
+}
+
+.mika-herz[data-fuellung='voll'] {
+  --fuellung: 100%;
+}
+
+.mika-herz::before {
+  position: absolute;
+  inset: 0.125rem;
+  background:
+    linear-gradient(to right, transparent var(--fuellung), #635358 var(--fuellung)),
+    linear-gradient(to bottom, #f25453 0 45%, #db343d 45% 74%, #a62232 74%);
+  clip-path: var(--form);
+  content: '';
+}
+
+.mika-herz[data-fuellung='voll']::after,
+.mika-herz[data-fuellung='halb']::after {
+  position: absolute;
+  inset-block-start: 27%;
+  inset-inline-start: 17%;
+  inline-size: 0.25rem;
+  block-size: 0.125rem;
+  background: #ffd3bd;
+  content: '';
+}
+
+.mika-herztext {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
