@@ -130,3 +130,43 @@
 #aufgabe .aufgabe-erfolg p {
   margin-block-start: 0.35rem;
 }
+
+#aufgabe .aufgabe-einzug-diff {
+  grid-column: 2 / -1;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #d5cabb;
+  border-radius: 0.35rem;
+  background: #fffcf4;
+}
+
+#aufgabe .aufgabe-einzug-vergleich {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+}
+
+#aufgabe .aufgabe-einzug-vergleich code {
+  color: #615951;
+}
+
+#aufgabe .aufgabe-einzug-entfernt {
+  background: #f9ded8;
+  color: #922e28;
+  text-decoration: line-through;
+}
+
+#aufgabe .aufgabe-einzug-hinzu {
+  background: #d3efda;
+  color: #245738;
+  text-decoration: underline;
+}
+
+#aufgabe .aufgabe-einzug-ansage {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

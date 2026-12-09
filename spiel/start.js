@@ -13,6 +13,7 @@
       gibt mit <code>return</code> die <strong>6</strong> zurück.</p>
     <button type="button">In die Küche</button>
   `;
+  backbus.markiereJava(ansicht.querySelector('pre code'));
   ansicht.querySelector('button').addEventListener('click', () => backbus.zeigeKarte());
   backbus.sage('Willkommen im Backbus! Schau dir das Beispiel an. In der Küche findest du deine erste Station.', 'neutral');
 })();

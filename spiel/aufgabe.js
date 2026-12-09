@@ -88,7 +88,29 @@
     return `Rücke die Zeile weiter nach ${richtung === 'rechts' ? 'rechts (→)' : 'links (←)'}. ${regel}`;
   }
 
+  function einzugVergleich(name) {
+    const zeile = element('div');
+    zeile.className = 'aufgabe-einzug-vergleich';
+    const beschriftung = element('span');
+    const punkte = element('code');
+    punkte.setAttribute('aria-hidden', 'true');
+    zeile.append(beschriftung, punkte);
+    return {
+      zeile,
+      zeige(anzahl, gemeinsam, aenderung) {
+        beschriftung.textContent = `${name} · ${anzahl} Leerzeichen`;
+        const markierung = element('span', '·'.repeat(anzahl - gemeinsam));
+        markierung.className = aenderung;
+        punkte.replaceChildren(anzahl ? '·'.repeat(gemeinsam) : '—', markierung);
+      },
+    };
+  }
+
   function einzugEingabe(feld, zeilen) {
+    const ansage = element('span');
+    ansage.className = 'aufgabe-einzug-ansage';
+    ansage.setAttribute('role', 'status');
+    feld.append(ansage);
     const pruefungen = zeilen.flatMap((zeile, index) => {
       const reihe = element('div');
       reihe.className = 'aufgabe-zeile';
@@ -102,11 +124,20 @@
       links.setAttribute('aria-label', `Zeile ${nummer} eine Stufe ausrücken`);
       rechts.setAttribute('aria-label', `Zeile ${nummer} eine Stufe einrücken`);
       const code = element('code');
+      backbus.markiereJava(code, zeile.text);
+      const leerzeichen = document.createTextNode(' '.repeat(4 * zeile.start));
+      code.prepend(leerzeichen);
+      const vorher = einzugVergleich('Vorher');
+      const jetzt = einzugVergleich('Jetzt');
+      const vergleich = element('div');
+      vergleich.className = 'aufgabe-einzug-diff';
+      vergleich.hidden = true;
+      vergleich.append(vorher.zeile, jetzt.zeile);
       const hinweis = element('p');
       hinweis.id = `aufgabe-zeile-hinweis-${nummer}`;
       hinweis.className = 'aufgabe-hinweis';
       hinweis.hidden = true;
-      reihe.append(element('span', nummer), links, rechts, code, hinweis);
+      reihe.append(element('span', nummer), links, rechts, code, vergleich, hinweis);
 
       let tiefe = zeile.start;
       let hatteFehler = false;
@@ -142,7 +173,16 @@
           return;
         }
         tiefe += stufe;
-        code.textContent = ' '.repeat(4 * tiefe) + zeile.text;
+        const anzahl = 4 * tiefe;
+        const ursprung = 4 * zeile.start;
+        leerzeichen.data = ' '.repeat(anzahl);
+        vergleich.hidden = anzahl === ursprung;
+        if (!vergleich.hidden) {
+          const gemeinsam = Math.min(ursprung, anzahl);
+          vorher.zeige(ursprung, gemeinsam, 'aufgabe-einzug-entfernt');
+          jetzt.zeige(anzahl, gemeinsam, 'aufgabe-einzug-hinzu');
+        }
+        ansage.textContent = `Zeile ${nummer}. Jetzt ${anzahl} Leerzeichen, ursprünglich ${ursprung}.`;
         if (hatteFehler) pruefeZeile();
         else if (!hinweis.hidden) zeigeHinweis('');
       }
@@ -150,7 +190,6 @@
       hinweis.setAttribute('aria-live', 'polite');
       links.addEventListener('click', () => einruecken(-1));
       rechts.addEventListener('click', () => einruecken(1));
-      einruecken(0);
       return [pruefeZeile];
     });
 
@@ -223,7 +262,9 @@
     host.replaceChildren(titel, auftrag);
     if (mission.code) {
       const ausschnitt = element('pre');
-      ausschnitt.append(element('code', mission.code));
+      const code = element('code');
+      backbus.markiereJava(code, mission.code);
+      ausschnitt.append(code);
       host.append(ausschnitt);
     }
     host.append(form);

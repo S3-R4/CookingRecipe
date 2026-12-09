@@ -71,3 +71,29 @@ button {
     margin-block-start: 1rem;
   }
 }
+
+.java-kommentar {
+  color: #536961;
+}
+
+.java-text {
+  color: #286047;
+}
+
+.java-literal {
+  color: #8d411b;
+}
+
+.java-typ,
+.java-schluesselwort {
+  color: #653891;
+  font-weight: 650;
+}
+
+.java-methode {
+  color: #185580;
+}
+
+.java-operator {
+  color: #713e51;
+}
