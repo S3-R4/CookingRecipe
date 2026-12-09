@@ -43,6 +43,7 @@
     karte.tabIndex = 0;
     karte.setAttribute('aria-labelledby', 'kueche-titel');
     karte.setAttribute('aria-describedby', 'kueche-steuerung');
+    karte.setAttribute('aria-keyshortcuts', 'Enter Space');
     const titel = element('h2', 'Backbus-Küche');
     titel.id = 'kueche-titel';
 
@@ -79,7 +80,7 @@
     canvas.setAttribute('aria-hidden', 'true');
     canvas.addEventListener('click', () => karte.focus({ preventScroll: true }));
 
-    const steuerung = element('p', 'Mit WASD oder den Pfeiltasten laufen. An der Station die Eingabetaste drücken.');
+    const steuerung = element('p', 'Mit WASD oder den Pfeiltasten laufen. An der Station Enter oder die Leertaste drücken.');
     steuerung.id = 'kueche-steuerung';
     const leiste = element('div', undefined, 'kueche-leiste');
     const richtungsknoepfe = element('div', undefined, 'kueche-richtungen');
@@ -153,7 +154,7 @@
       if (!station.schluessel) {
         const fehlen = stationen.flatMap(({ zutat }) => zutat && !grundzutaten.includes(zutat) ? [zutat] : []);
         status.textContent = hatZutaten
-          ? 'Alle Zutaten sind da. Öffne den Backofen mit Enter.'
+          ? 'Alle Zutaten sind da. Öffne den Backofen mit Enter oder der Leertaste.'
           : `Gesperrt. Im Vorrat fehlen noch ${fehlen.join(', ')}.`;
         interaktion = () => {
           if (!hatZutaten) {
@@ -187,7 +188,7 @@
         return;
       }
       const aktion = backbus.geloest.has(naechste.id) ? 'wiederholen' : 'starten';
-      status.textContent = `${erledigt} von ${missionen.length} Aufgaben abgeschlossen. Enter: „${naechste.titel}“ ${aktion}.`;
+      status.textContent = `${erledigt} von ${missionen.length} Aufgaben abgeschlossen. Enter oder Leertaste: „${naechste.titel}“ ${aktion}.`;
       for (const [index, mission] of missionen.entries()) {
         const gesperrt = !zugaenglich.has(mission.id);
         const geschafft = backbus.geloest.has(mission.id);
@@ -267,9 +268,9 @@
         if (event.repeat && !tasten.has(taste)) return;
         tasten.add(taste);
         beginneLaufen();
-      } else if (event.key === 'Enter' && event.target === karte && !event.repeat) {
+      } else if ((taste === 'enter' || taste === ' ') && event.target === karte) {
         event.preventDefault();
-        interaktion();
+        if (!event.repeat) interaktion();
       }
     });
     window.addEventListener('keyup', (event) => {
