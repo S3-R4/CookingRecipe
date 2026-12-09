@@ -131,36 +131,24 @@
   margin-block-start: 0.35rem;
 }
 
-#aufgabe .aufgabe-einzug-diff {
-  grid-column: 2 / -1;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid #d5cabb;
-  border-radius: 0.35rem;
-  background: #fffcf4;
-}
-
-#aufgabe .aufgabe-einzug-vergleich {
-  display: grid;
-  grid-template-columns: minmax(8.5rem, max-content) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.6rem;
-  font-size: 0.8rem;
-}
-
-#aufgabe .aufgabe-einzug-vergleich code {
-  color: #615951;
-}
-
-#aufgabe .aufgabe-einzug-entfernt {
-  background: #f9ded8;
-  color: #922e28;
-  text-decoration: line-through;
+#aufgabe .aufgabe-einzug-code {
+  position: relative;
 }
 
 #aufgabe .aufgabe-einzug-hinzu {
-  background: #d3efda;
-  color: #245738;
-  text-decoration: underline;
+  background: #8bd19f;
+}
+
+#aufgabe .aufgabe-einzug-code::after {
+  /* Mark the removed columns without adding space back into the line. */
+  content: '';
+  position: absolute;
+  inset-block-start: 1.24em;
+  inset-inline-start: var(--einzug-aktuell, 0ch);
+  inline-size: min(var(--einzug-entfernt, 0ch), max(0px, 100% - var(--einzug-aktuell, 0ch)));
+  block-size: 0.19em;
+  background: #ce5047;
+  pointer-events: none;
 }
 
 #aufgabe .aufgabe-einzug-ansage {
