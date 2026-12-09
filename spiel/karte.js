@@ -11,8 +11,8 @@
   }));
   const figur = { x: 5.5, z: 7.65, blick: 0.3, schritt: 0 };
   const pfeile = [
-    ['ArrowLeft', '←', 'Links'], ['ArrowUp', '↑', 'Oben'],
-    ['ArrowDown', '↓', 'Unten'], ['ArrowRight', '→', 'Rechts'],
+    ['ArrowUp', 'oben', 'Oben'], ['ArrowLeft', 'links', 'Links'],
+    ['ArrowDown', 'unten', 'Unten'], ['ArrowRight', 'weiter', 'Rechts'],
   ];
   const lauftasten = new Map([
     ...pfeile.map(([taste]) => [taste.toLowerCase(), taste]),
@@ -164,6 +164,8 @@
           backbus.starteOfen();
         };
         const ofenKnopf = knopf('Zum Ofen', interaktion);
+        ofenKnopf.dataset.symbol = hatZutaten ? 'weiter' : 'gesperrt';
+        ofenKnopf.className = 'knopf-primaer kueche-ofenknopf';
         if (!hatZutaten) ofenKnopf.setAttribute('aria-disabled', 'true');
         aktionen.append(ofenKnopf);
         return;
@@ -188,15 +190,19 @@
       status.textContent = `${erledigt} von ${missionen.length} Aufgaben abgeschlossen. Enter: „${naechste.titel}“ ${aktion}.`;
       for (const [index, mission] of missionen.entries()) {
         const gesperrt = !zugaenglich.has(mission.id);
-        const button = knopf(mission.titel, () => {
+        const geschafft = backbus.geloest.has(mission.id);
+        const button = knopf(undefined, () => {
           if (gesperrt) melde(`„${mission.titel}“ ist noch gesperrt. ${sperrgrund}`);
           else starteMission(mission, station);
         });
+        button.dataset.symbol = gesperrt ? 'gesperrt' : geschafft ? 'wiederholen' : 'start';
+        if (mission === naechste) button.className = 'knopf-primaer';
         if (gesperrt) button.setAttribute('aria-disabled', 'true');
-        const zustand = gesperrt ? 'Gesperrt' : backbus.geloest.has(mission.id) ? 'Abgeschlossen' : 'Spielbar';
+        const zustand = gesperrt ? 'Gesperrt' : geschafft ? 'Abgeschlossen' : 'Spielbar';
         const sternzahl = index + 1;
-        const details = element('span', `${sternzahl} ${sternzahl === 1 ? 'Stern' : 'Sterne'} · ${zustand}`);
-        button.append(details);
+        const text = element('span', mission.titel);
+        text.append(element('small', `${sternzahl} ${sternzahl === 1 ? 'Stern' : 'Sterne'} · ${zustand}`));
+        button.append(text);
         aktionen.append(button);
       }
     }
@@ -276,9 +282,10 @@
     });
 
     for (const [taste, symbol, name] of pfeile) {
-      const button = knopf(symbol, (event) => {
+      const button = knopf(undefined, (event) => {
         if (event.detail === 0) bewege([taste], .1);
       });
+      button.dataset.symbol = symbol;
       button.setAttribute('aria-label', `Nach ${name.toLowerCase()} laufen`);
       button.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return;

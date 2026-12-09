@@ -11,7 +11,9 @@
     <p>Beim Aufruf <code>verdopple(3)</code> bekommt die Variable <code>menge</code>
       den Wert <strong>3</strong>. Die Methode rechnet <code>3 * 2</code> und
       gibt mit <code>return</code> die <strong>6</strong> zurück.</p>
-    <button type="button">In die Küche</button>
+    <div class="aktionsleiste">
+      <button class="knopf-primaer" data-symbol="weiter" type="button">In die Küche</button>
+    </div>
   `;
   backbus.markiereJava(ansicht.querySelector('pre code'));
   ansicht.querySelector('button').addEventListener('click', () => backbus.zeigeKarte());

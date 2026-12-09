@@ -16,21 +16,13 @@
 }
 
 #aufgabe .aufgabe-zur-kueche {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-block-size: 2.75rem;
   margin-inline-start: auto;
-  padding: 0.35rem 0.625rem;
-  border: 1px solid currentColor;
-  border-radius: 0.5rem;
-  background: #e7f2e7;
-  color: #244e46;
+  padding-inline: 0.625rem;
 }
 
 #aufgabe fieldset {
   min-inline-size: 0;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 0;
   border: 0;
 }
@@ -59,8 +51,8 @@
 
 #aufgabe .aufgabe-zeile {
   display: grid;
-  grid-template-columns: 2ch 2.5rem 2.5rem minmax(0, 1fr);
-  align-items: baseline;
+  grid-template-columns: 2ch 2.75rem 2.75rem minmax(0, 1fr);
+  align-items: start;
   gap: 0.35rem;
   min-block-size: 1.5em;
   margin-block: 0.25rem;
@@ -76,19 +68,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+#aufgabe .aufgabe-zeile > :is(span:first-child, code) {
+  margin-block-start: 0.6rem;
+}
+
 #aufgabe .aufgabe-zeile button {
-  border: 1px solid #637d89;
-  border-radius: 0.3rem;
-  background: #263d4a;
-  color: #eef7f5;
+  --knopf-linie: #819ba6;
+  --knopf-flaeche: #263d4a;
+  --knopf-hover: #375565;
+  --knopf-tinte: #eef7f5;
+  padding-inline: 0;
+}
+
+#aufgabe .aufgabe-zeile button:disabled {
+  --knopf-flaeche: #24323a;
+  --knopf-tinte: #a4b7c1;
 }
 
 #aufgabe .aufgabe-zeile button:focus-visible {
   outline-color: #bcecff;
-}
-
-#aufgabe button {
-  min-block-size: 2rem;
 }
 
 #aufgabe .aufgabe-vorschau {
@@ -136,10 +134,10 @@
 
 #aufgabe .aufgabe-zeile[data-korrektur="links"] button:first-of-type,
 #aufgabe .aufgabe-zeile[data-korrektur="rechts"] button:last-of-type {
-  border-color: #763c20;
-  background: #f8d4a9;
-  color: #492712;
-  font-weight: bold;
+  --knopf-linie: #f8d4a9;
+  --knopf-flaeche: #f8d4a9;
+  --knopf-hover: #ffe4c1;
+  --knopf-tinte: #492712;
 }
 
 #aufgabe .aufgabe-richtig {

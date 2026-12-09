@@ -7,9 +7,10 @@
     return node;
   }
 
-  function knopf(text, aktion) {
+  function knopf(text, symbol, aktion) {
     const button = element('button', text);
     button.type = 'button';
+    button.dataset.symbol = symbol;
     button.addEventListener('click', aktion, { once: true });
     return button;
   }
@@ -21,11 +22,17 @@
     bereich.className = 'backbus-ofen';
     const titel = element('h2', 'Am Backofen');
     titel.tabIndex = -1;
+    const aktionen = element('div');
+    aktionen.className = 'aktionsleiste';
+    const zurKueche = knopf('Zur Küche', 'links', () => backbus.zeigeKarte());
+    zurKueche.className = 'aktionsleiste-zurueck';
+    const starten = knopf('Backrunde starten', 'start', backen);
+    starten.className = 'knopf-primaer';
+    aktionen.append(zurKueche, starten);
     bereich.append(
       titel,
       element('p', 'Du hast fünf Minuten. Mit fünf richtigen Lösungen backst du einen Keks. Je fünf weitere Lösungen bringen eine Verzierung.'),
-      knopf('Backrunde starten', backen),
-      knopf('Zur Küche', () => backbus.zeigeKarte()),
+      aktionen,
     );
     ansicht.replaceChildren(bereich);
     titel.focus();
@@ -143,11 +150,10 @@
             : `Zum fertigen Keks fehlen dir noch ${fehlen} richtige Lösungen.`)
           : 'Dein Keks ist fertig!');
         ergebnis.className = fehlen > 0 ? 'ofen-ergebnis ofen-ergebnis-fehlt' : 'ofen-ergebnis';
-        bereich.replaceChildren(
-          titel, element('p', grund), punktestand, gebaeck, ergebnis,
-          knopf('Neue Runde vorbereiten', backbus.starteOfen),
-          knopf('Zur Küche', () => backbus.zeigeKarte()),
-        );
+        const neueRunde = knopf('Neue Runde vorbereiten', 'wiederholen', backbus.starteOfen);
+        neueRunde.className = 'knopf-primaer';
+        aktionen.replaceChildren(zurKueche, neueRunde);
+        bereich.replaceChildren(titel, element('p', grund), punktestand, gebaeck, ergebnis, aktionen);
         titel.focus();
         backbus.sage(ergebnis.textContent, fehlen > 0 ? 'hinweis' : 'freude');
       }

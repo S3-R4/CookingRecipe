@@ -53,16 +53,118 @@ code {
 }
 
 button {
+  --knopf-hub: 1px;
+  --knopf-flaeche: #fffdf6;
+  --knopf-hover: #e8f4ec;
+  --knopf-linie: #809d90;
+  --knopf-tinte: #244e46;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--knopf-linie);
+  border-radius: 0.65rem;
+  background: var(--knopf-flaeche);
+  color: var(--knopf-tinte);
+  box-shadow: 0 2px 3px #1627351a;
   font: inherit;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 140ms, box-shadow 140ms, translate 140ms;
 }
 
-#ansicht > button {
-  min-block-size: 2.75rem;
-  padding: 0.35rem 1rem;
-  border: 1px solid #244e46;
-  border-radius: 0.5rem;
-  background: #244e46;
-  color: #fff;
+.knopf-primaer {
+  --knopf-flaeche: #245c50;
+  --knopf-hover: #19493e;
+  --knopf-linie: #19493e;
+  --knopf-tinte: #fff;
+}
+
+button:is(:disabled, [aria-disabled='true']) {
+  --knopf-flaeche: #e9eee5;
+  --knopf-linie: #a9b9ae;
+  --knopf-tinte: #4a6056;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  button:enabled:not([aria-disabled='true']):hover {
+    background: var(--knopf-hover);
+    box-shadow: 0 4px 8px #16273526;
+    translate: 0 calc(-1 * var(--knopf-hub));
+  }
+}
+
+button:enabled:not([aria-disabled='true']):active {
+  background: var(--knopf-hover);
+  box-shadow: inset 0 2px 4px #16273533;
+  translate: 0 var(--knopf-hub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    --knopf-hub: 0px;
+    transition: none;
+  }
+}
+
+.aktionsleiste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-block-start: 1rem;
+}
+
+.aktionsleiste-zurueck {
+  margin-inline-end: auto;
+}
+
+button[data-symbol]::before {
+  content: '';
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: currentColor;
+  mask: var(--knopf-symbol) center / contain no-repeat;
+  rotate: var(--knopf-drehung, 0deg);
+}
+
+button[data-symbol='pruefen'] {
+  --knopf-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E");
+}
+
+button:is([data-symbol='weiter'], [data-symbol='links'], [data-symbol='oben'], [data-symbol='unten']) {
+  --knopf-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+}
+
+button[data-symbol='links'] { --knopf-drehung: 180deg; }
+button[data-symbol='oben'] { --knopf-drehung: -90deg; }
+button[data-symbol='unten'] { --knopf-drehung: 90deg; }
+
+button[data-symbol='start'] {
+  --knopf-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E");
+}
+
+button[data-symbol='wiederholen'] {
+  --knopf-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5v6h6M3 11a9 9 0 1 1 2.6 7.4'/%3E%3C/svg%3E");
+}
+
+button[data-symbol='gesperrt'] {
+  --knopf-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3m-4 5v1'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  button[data-symbol]::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }
 
 :focus-visible {
