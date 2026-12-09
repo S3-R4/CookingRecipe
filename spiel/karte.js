@@ -14,6 +14,10 @@
     ['ArrowLeft', '←', 'Links'], ['ArrowUp', '↑', 'Oben'],
     ['ArrowDown', '↓', 'Unten'], ['ArrowRight', '→', 'Rechts'],
   ];
+  const lauftasten = new Map([
+    ...pfeile.map(([taste]) => [taste.toLowerCase(), taste]),
+    ['w', 'ArrowUp'], ['a', 'ArrowLeft'], ['s', 'ArrowDown'], ['d', 'ArrowRight'],
+  ]);
 
   function element(tag, text, klasse) {
     const node = document.createElement(tag);
@@ -75,7 +79,7 @@
     canvas.setAttribute('aria-hidden', 'true');
     canvas.addEventListener('click', () => karte.focus({ preventScroll: true }));
 
-    const steuerung = element('p', 'Mit den Pfeiltasten laufen. An der Station die Eingabetaste drücken.');
+    const steuerung = element('p', 'Mit WASD oder den Pfeiltasten laufen. An der Station die Eingabetaste drücken.');
     steuerung.id = 'kueche-steuerung';
     const leiste = element('div', undefined, 'kueche-leiste');
     const richtungsknoepfe = element('div', undefined, 'kueche-richtungen');
@@ -199,7 +203,7 @@
     const optionen = { signal: steuerereignisse.signal };
     const tasten = new Set();
     const zeiger = new Map();
-    const bewegung = () => new Set([...tasten, ...zeiger.values()]);
+    const bewegung = () => new Set([...Array.from(tasten, (taste) => lauftasten.get(taste)), ...zeiger.values()]);
     let bild;
     let vorigesBild;
     let letztesHindernis;
@@ -247,10 +251,11 @@
 
     karte.addEventListener('keydown', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (pfeile.some(([taste]) => taste === event.key)) {
+      const taste = event.key.toLowerCase();
+      if (lauftasten.has(taste)) {
         event.preventDefault();
-        if (event.repeat && !tasten.has(event.key)) return;
-        tasten.add(event.key);
+        if (event.repeat && !tasten.has(taste)) return;
+        tasten.add(taste);
         beginneLaufen();
       } else if (event.key === 'Enter' && event.target === karte && !event.repeat) {
         event.preventDefault();
@@ -258,7 +263,7 @@
       }
     });
     window.addEventListener('keyup', (event) => {
-      tasten.delete(event.key);
+      tasten.delete(event.key.toLowerCase());
       halteAn();
     }, optionen);
     window.addEventListener('blur', loeseTasten, optionen);
