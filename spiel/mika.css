@@ -7,7 +7,6 @@
 }
 
 .mika-figur {
-  position: relative;
   inline-size: clamp(3.25rem, 9vw, 4.75rem);
 }
 
@@ -18,12 +17,10 @@
   background: linear-gradient(150deg, #cce9df, #94c2b7);
 }
 
-.mika-herz {
-  position: absolute;
-  inset-block-end: -0.15rem;
-  inset-inline-end: -0.15rem;
-  inline-size: 1.25rem;
-  filter: drop-shadow(0 1px 0 #fff8e9);
+.mika-herzen {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: 0.25rem;
 }
 
 .mika-mimik,

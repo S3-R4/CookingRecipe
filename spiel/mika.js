@@ -46,11 +46,20 @@
               <path fill="#fff1dc" d="M18 32h7v2h-7z" />
             </g>
           </svg>
-          <svg class="mika-herz" viewBox="0 0 11 11" shape-rendering="crispEdges">
-            <path fill="#130e16" d="M2 0h2v1h1v1h1V1h1V0h2v1h1v1h1v4h-1v1H9v1H8v1H7v1H6v1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z" />
-            <path fill="var(--herz-rechts, #861720)" d="M2 1h2v1h1v1h1V2h1V1h2v1h1v4H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V2h1z" />
-            <path fill="var(--herz-links, #861720)" d="M2 1h2v1h1v1h1v7H5V9H4V8H3V7H2V6H1V2h1z" />
-            <path class="mika-herz-glanz" fill="#fff5f0" d="M2 2h1v2H2z" />
+          <svg class="mika-herzen" viewBox="0 0 59 11" shape-rendering="crispEdges">
+            <defs>
+              <g id="mika-herz">
+                <path fill="#130e16" d="M2 0h2v1h1v1h1V1h1V0h2v1h1v1h1v4h-1v1H9v1H8v1H7v1H6v1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z" />
+                <path fill="var(--herz-rechts, #861720)" d="M2 1h2v1h1v1h1V2h1V1h2v1h1v4H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V2h1z" />
+                <path fill="var(--herz-links, #861720)" d="M2 1h2v1h1v1h1v7H5V9H4V8H3V7H2V6H1V2h1z" />
+                <path class="mika-herz-glanz" fill="#fff5f0" d="M2 2h1v2H2z" />
+              </g>
+            </defs>
+            <use href="#mika-herz" />
+            <use href="#mika-herz" x="12" />
+            <use href="#mika-herz" x="24" />
+            <use href="#mika-herz" x="36" />
+            <use href="#mika-herz" x="48" />
           </svg>
         </div>
       `);
