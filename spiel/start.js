@@ -8,11 +8,11 @@
     aufgabe.hidden = true;
     ansicht.innerHTML = `
       <h2 tabindex="-1">Alle Herzen verloren</h2>
-      <p>Das Spiel startet gleich von vorn.</p>
+      <button type="button">Neu starten</button>
     `;
     ansicht.querySelector('h2').focus();
     backbus.sage('Komm, wir versuchen’s noch mal.', 'enttaeuscht');
-    window.setTimeout(() => window.location.reload(), 2000);
+    ansicht.querySelector('button').addEventListener('click', () => window.location.reload(), { once: true });
   };
 
   ansicht.innerHTML = `
