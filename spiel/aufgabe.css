@@ -16,21 +16,13 @@
 }
 
 #aufgabe .aufgabe-zur-kueche {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-block-size: 2.75rem;
   margin-inline-start: auto;
-  padding: 0.35rem 0.625rem;
-  border: 1px solid currentColor;
-  border-radius: 0.5rem;
-  background: #e7f2e7;
-  color: #244e46;
+  padding-inline: 0.625rem;
 }
 
 #aufgabe fieldset {
   min-inline-size: 0;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 0;
   border: 0;
 }
@@ -52,7 +44,6 @@
   flex: none;
 }
 
-#aufgabe pre,
 #aufgabe .aufgabe-zeile code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -60,15 +51,50 @@
 
 #aufgabe .aufgabe-zeile {
   display: grid;
-  grid-template-columns: 2ch 2.5rem 2.5rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.35rem;
+  grid-template-columns: 2ch 1.625rem 1.625rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.125rem 0.35rem;
   min-block-size: 1.5em;
-  margin-block: 0.25rem;
+  margin-block: 0.125rem;
+  padding-inline: 0.35rem;
 }
 
-#aufgabe button {
-  min-block-size: 2rem;
+#aufgabe .aufgabe-editor {
+  padding: 0.35rem;
+}
+
+#aufgabe .aufgabe-zeile > span:first-child {
+  color: #b0bfce;
+  font-variant-numeric: tabular-nums;
+}
+
+#aufgabe .aufgabe-zeile > :is(span:first-child, code) {
+  margin-block-start: 0.0625rem;
+}
+
+#aufgabe .aufgabe-zeile button {
+  --knopf-linie: #819ba6;
+  --knopf-flaeche: #263d4a;
+  --knopf-hover: #375565;
+  --knopf-tinte: #eef7f5;
+  min-block-size: 1.625rem;
+  padding: 0;
+  border-radius: 0.3rem;
+}
+
+#aufgabe .aufgabe-zeile button::before {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+#aufgabe .aufgabe-zeile button:disabled {
+  --knopf-flaeche: #24323a;
+  --knopf-tinte: #a4b7c1;
+}
+
+#aufgabe .aufgabe-zeile button:focus-visible {
+  outline-color: #bcecff;
+  outline-offset: -2px;
 }
 
 #aufgabe .aufgabe-vorschau {
@@ -90,15 +116,15 @@
   overflow-wrap: anywhere;
 }
 
-#aufgabe .aufgabe-fehler,
-#aufgabe .aufgabe-zeile[data-korrektur] {
+#aufgabe .aufgabe-fehler {
   border-color: #b57445;
   background: #fff0dc;
 }
 
 #aufgabe .aufgabe-zeile[data-korrektur] {
   border-radius: 0.35rem;
-  box-shadow: inset 0 0 0 1px #b57445;
+  background: #402d2f;
+  box-shadow: inset 0 0 0 1px #ca8d76;
 }
 
 #aufgabe .aufgabe-hinweis {
@@ -111,20 +137,26 @@
 #aufgabe .aufgabe-zeile .aufgabe-hinweis {
   grid-column: 2 / -1;
   padding-inline-end: 0.35rem;
+  color: #ffcfad;
 }
 
 #aufgabe .aufgabe-zeile[data-korrektur="links"] button:first-of-type,
 #aufgabe .aufgabe-zeile[data-korrektur="rechts"] button:last-of-type {
-  border-color: #763c20;
-  background: #f8d4a9;
-  color: #492712;
-  font-weight: bold;
+  --knopf-linie: #f8d4a9;
+  --knopf-flaeche: #f8d4a9;
+  --knopf-hover: #ffe4c1;
+  --knopf-tinte: #492712;
 }
 
 #aufgabe .aufgabe-richtig {
   border-radius: 0.4rem;
   background: #e7f2e7;
   box-shadow: inset 0 0 0 1px #6c9878;
+}
+
+#aufgabe .aufgabe-zeile.aufgabe-richtig {
+  background: #203c36;
+  box-shadow: inset 0 0 0 1px #83bc9e;
 }
 
 #aufgabe .aufgabe-option.aufgabe-richtig {
@@ -140,6 +172,10 @@
 
 #aufgabe .aufgabe-richtig > .aufgabe-hinweis {
   color: #29553a;
+}
+
+#aufgabe .aufgabe-zeile.aufgabe-richtig > .aufgabe-hinweis {
+  color: #b2e8a6;
 }
 
 #aufgabe .aufgabe-erfolg {
@@ -162,7 +198,8 @@
 }
 
 #aufgabe .aufgabe-einzug-hinzu {
-  background: #8bd19f;
+  background: #3a7659;
+  box-shadow: inset 0 -0.18em #a9efbe;
 }
 
 #aufgabe .aufgabe-einzug-code::after {
@@ -173,7 +210,7 @@
   inset-inline-start: var(--einzug-aktuell, 0ch);
   inline-size: min(var(--einzug-entfernt, 0ch), max(0px, 100% - var(--einzug-aktuell, 0ch)));
   block-size: 0.19em;
-  background: #ce5047;
+  background: repeating-linear-gradient(90deg, #ff9a97 0 0.4em, transparent 0.4em 0.55em);
   pointer-events: none;
 }
 

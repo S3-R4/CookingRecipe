@@ -89,20 +89,24 @@
   }
 
   function einzugEingabe(feld, zeilen) {
+    const editor = element('div');
+    editor.className = 'java-block aufgabe-editor';
     const ansage = element('span');
     ansage.className = 'aufgabe-einzug-ansage';
     ansage.setAttribute('role', 'status');
-    feld.append(ansage);
+    feld.append(ansage, editor);
     const pruefungen = zeilen.flatMap((zeile, index) => {
       const reihe = element('div');
       reihe.className = 'aufgabe-zeile';
-      feld.append(reihe);
+      editor.append(reihe);
       if (zeile.text === '') return [];
 
       const nummer = index + 1;
-      const links = element('button', '←');
-      const rechts = element('button', '→');
+      const links = element('button');
+      const rechts = element('button');
       links.type = rechts.type = 'button';
+      links.dataset.symbol = 'links';
+      rechts.dataset.symbol = 'weiter';
       links.setAttribute('aria-label', `Zeile ${nummer} eine Stufe ausrücken`);
       rechts.setAttribute('aria-label', `Zeile ${nummer} eine Stufe einrücken`);
       const code = element('code');
@@ -186,10 +190,17 @@
     const pruefen = istWahl ? wahlEingabe(feld, mission.optionen) : einzugEingabe(feld, mission.zeilen);
     const abgabe = element('button', 'Prüfen');
     abgabe.type = 'submit';
-    form.append(feld, abgabe);
+    abgabe.className = 'knopf-primaer';
+    abgabe.dataset.symbol = 'pruefen';
+    const aktionen = element('div');
+    aktionen.className = 'aktionsleiste';
+    aktionen.append(abgabe);
+    form.append(feld, aktionen);
 
     const weiter = element('button', 'Weiter');
     weiter.type = 'button';
+    weiter.className = 'knopf-primaer';
+    weiter.dataset.symbol = 'weiter';
     let geloest = false;
     weiter.addEventListener('click', () => {
       if (!geloest || weiter.disabled || host.hidden || !host.contains(form)) return;
@@ -219,16 +230,16 @@
       erfolg.id = 'aufgabe-erfolg';
       erfolg.append(element('h3', 'Richtig gelöst'), element('p', mission.erfolg));
       if (typeof fortschritt === 'string') erfolg.append(element('p', fortschritt));
-      host.append(erfolg);
+      aktionen.before(erfolg);
       weiter.setAttribute('aria-describedby', erfolg.id);
 
       if (mission.vorschau) {
         const vorschau = element('section');
         vorschau.className = 'aufgabe-vorschau';
         vorschau.append(element('h3', 'Dokumentation'), element('p', mission.vorschau));
-        host.append(vorschau);
+        aktionen.before(vorschau);
       }
-      host.append(weiter);
+      abgabe.replaceWith(weiter);
       weiter.focus();
       backbus.steveReagiert(true);
     });
@@ -238,15 +249,10 @@
     if (beiVerlassen) {
       const kopf = element('div');
       kopf.className = 'aufgabe-kopf';
-      const zurKueche = element('button');
+      const zurKueche = element('button', 'Zur Küche');
       zurKueche.type = 'button';
       zurKueche.className = 'aufgabe-zur-kueche';
-      zurKueche.innerHTML = `
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 12H5m7 7-7-7 7-7" />
-        </svg>
-        Zur Küche`;
+      zurKueche.dataset.symbol = 'links';
       zurKueche.addEventListener('click', () => {
         if (!host.hidden && host.contains(form)) beiVerlassen(geloest);
       }, { once: true });
@@ -255,6 +261,7 @@
     }
     if (mission.code) {
       const ausschnitt = element('pre');
+      ausschnitt.className = 'java-block';
       const code = element('code');
       backbus.markiereJava(code, mission.code);
       ausschnitt.append(code);
