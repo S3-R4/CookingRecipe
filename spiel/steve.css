@@ -1,0 +1,249 @@
+#begleitung {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.steve-figur {
+  position: relative;
+  inline-size: 4.5em;
+  block-size: 5.25em;
+  font-size: clamp(0.75rem, 3vw, 1rem);
+}
+
+.steve-figur span {
+  position: absolute;
+}
+
+.steve-schuerze {
+  inset: 3.65em 0.3em 0.05em;
+  border: 0.13em solid #47334c;
+  box-shadow: inset -0.35em 0 #654868;
+  background: #88658c;
+}
+
+.steve-schuerzenlatz {
+  inset: 3.65em 1.12em 0.05em;
+  border-inline: 0.16em solid #88502d;
+  background:
+    linear-gradient(#88502d, #88502d) center 70% / 50% 0.13em no-repeat,
+    linear-gradient(to right, #f3bb68 75%, #d28d48 75%);
+}
+
+.steve-haar {
+  inset: 1.48em 0.64em 1.43em;
+  background: #4a2d32;
+}
+
+.steve-gesicht {
+  inset: 1.93em 0.82em 1.58em;
+  background: #cf9063;
+  box-shadow: inset -0.24em -0.14em #ac6e51;
+}
+
+.steve-gesicht::before {
+  position: absolute;
+  top: 0.54em;
+  left: 0.54em;
+  inline-size: 0.19em;
+  block-size: 0.24em;
+  background: #322125;
+  box-shadow: 1.23em 0 #322125;
+  content: '';
+}
+
+.steve-brille {
+  inset: 0.38em 0.29em auto 0.31em;
+  block-size: 0.56em;
+  background: linear-gradient(#8b3548, #8b3548) center 43% / 100% 0.11em no-repeat;
+}
+
+.steve-brille::before,
+.steve-brille::after {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 0.83em;
+  border: 0.12em solid #8b3548;
+  box-sizing: border-box;
+  background: #e5b39149;
+  content: '';
+}
+
+.steve-brille::before {
+  inset-inline-start: 0;
+}
+
+.steve-brille::after {
+  inset-inline-end: 0;
+}
+
+.steve-mund {
+  top: 1.21em;
+  left: 1.15em;
+  inline-size: 0.48em;
+  block-size: 0.13em;
+  background: #4a2d32;
+}
+
+.steve-figur[data-stimmung='hinweis'] .steve-mund {
+  left: 1.24em;
+  inline-size: 0.3em;
+  block-size: 0.29em;
+}
+
+.steve-figur[data-stimmung='freude'] .steve-mund {
+  left: 1.01em;
+  inline-size: 0.77em;
+  block-size: 0.28em;
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 79% 55%, 79% 100%, 21% 100%, 21% 55%, 0 55%);
+}
+
+.steve-muetze {
+  inset: 0.08em 0.44em 3.28em;
+  clip-path: polygon(
+    0 24%, 17% 24%, 17% 10%, 34% 10%, 34% 0, 67% 0, 67% 10%, 83% 10%, 83% 24%, 100% 24%,
+    100% 63%, 88% 63%, 88% 100%, 12% 100%, 12% 63%, 0 63%
+  );
+  background: linear-gradient(to bottom, #fff4d8 0 62%, #d9c6a9 62% 70%, #f5e1ba 70% 91%, #a28b77 91%);
+}
+
+.steve-blase {
+  position: relative;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #736054;
+  border-radius: 0.75rem;
+  background: #fff8e9;
+  color: #30221d;
+  overflow-wrap: anywhere;
+}
+
+.steve-blase::before {
+  position: absolute;
+  top: 1rem;
+  left: -0.29rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-bottom: 1px solid #736054;
+  border-left: 1px solid #736054;
+  background: inherit;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.steve-blase p {
+  margin: 0.15rem 0 0;
+  white-space: pre-wrap;
+}
+
+.steve-figur[data-stimmung='begeistert'] .steve-mund {
+  top: 1.12em;
+  left: 0.9em;
+  inline-size: 1em;
+  block-size: 0.43em;
+  background: linear-gradient(#fff4d8 35%, #4a2d32 35%);
+  clip-path: polygon(0 0, 100% 0, 100% 64%, 82% 64%, 82% 100%, 18% 100%, 18% 64%, 0 64%);
+}
+
+.steve-figur[data-stimmung='enttaeuscht'] .steve-mund,
+.steve-figur[data-stimmung='genervt'] .steve-mund,
+.steve-figur[data-stimmung='wuetend'] .steve-mund {
+  left: 1em;
+  inline-size: 0.79em;
+  block-size: 0.28em;
+  clip-path: polygon(0 50%, 23% 50%, 23% 0, 77% 0, 77% 50%, 100% 50%, 100% 100%, 70% 100%, 70% 50%, 30% 50%, 30% 100%, 0 100%);
+}
+
+.steve-brauen {
+  inset: 0;
+}
+
+.steve-figur:is([data-stimmung='genervt'], [data-stimmung='wuetend']) .steve-brauen::before,
+.steve-figur:is([data-stimmung='genervt'], [data-stimmung='wuetend']) .steve-brauen::after {
+  position: absolute;
+  top: 0.25em;
+  inline-size: 0.52em;
+  block-size: 0.13em;
+  background: #4a2d32;
+  content: '';
+}
+
+.steve-brauen::before {
+  left: 0.43em;
+  transform: rotate(17deg);
+}
+
+.steve-brauen::after {
+  right: 0.43em;
+  transform: rotate(-17deg);
+}
+
+.steve-figur[data-stimmung='wuetend'] .steve-gesicht {
+  background: #db8468;
+}
+
+.steve-herzsymbole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.45rem 0 0 0.15rem;
+}
+
+.steve-herz {
+  --form: polygon(
+    0% 18.18%, 7.69% 18.18%, 7.69% 9.09%, 15.38% 9.09%, 15.38% 0%,
+    38.46% 0%, 38.46% 9.09%, 46.15% 9.09%, 46.15% 18.18%, 53.85% 18.18%,
+    53.85% 9.09%, 61.54% 9.09%, 61.54% 0%, 84.62% 0%, 84.62% 9.09%,
+    92.31% 9.09%, 92.31% 18.18%, 100% 18.18%, 100% 45.45%, 92.31% 45.45%,
+    92.31% 54.55%, 84.62% 54.55%, 84.62% 63.64%, 76.92% 63.64%, 76.92% 72.73%,
+    69.23% 72.73%, 69.23% 81.82%, 61.54% 81.82%, 61.54% 90.91%, 53.85% 90.91%,
+    53.85% 100%, 46.15% 100%, 46.15% 90.91%, 38.46% 90.91%, 38.46% 81.82%,
+    30.77% 81.82%, 30.77% 72.73%, 23.08% 72.73%, 23.08% 63.64%, 15.38% 63.64%,
+    15.38% 54.55%, 7.69% 54.55%, 7.69% 45.45%, 0% 45.45%
+  );
+  --fuellung: 0%;
+  position: relative;
+  inline-size: 1.5rem;
+  block-size: 1.375rem;
+  background: #30191e;
+  clip-path: var(--form);
+  forced-color-adjust: none;
+}
+
+.steve-herz[data-fuellung='halb'] {
+  --fuellung: 50%;
+}
+
+.steve-herz[data-fuellung='voll'] {
+  --fuellung: 100%;
+}
+
+.steve-herz::before {
+  position: absolute;
+  inset: 0.125rem;
+  background:
+    linear-gradient(to right, transparent var(--fuellung), #635358 var(--fuellung)),
+    linear-gradient(to bottom, #f25453 0 45%, #db343d 45% 74%, #a62232 74%);
+  clip-path: var(--form);
+  content: '';
+}
+
+.steve-herz[data-fuellung='voll']::after,
+.steve-herz[data-fuellung='halb']::after {
+  position: absolute;
+  inset-block-start: 27%;
+  inset-inline-start: 17%;
+  inline-size: 0.25rem;
+  block-size: 0.125rem;
+  background: #ffd3bd;
+  content: '';
+}
+
+.steve-herztext {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

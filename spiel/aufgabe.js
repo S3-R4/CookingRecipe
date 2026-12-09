@@ -202,7 +202,7 @@
       if (geloest || host.hidden || !host.contains(form)) return;
       const ergebnis = pruefen();
       if (ergebnis.fokus) {
-        if (!ergebnis.ohneAntwort && !backbus.mikaReagiert(false)) {
+        if (!ergebnis.ohneAntwort && !backbus.steveReagiert(false)) {
           backbus.beendeSpiel();
           return;
         }
@@ -230,7 +230,7 @@
       }
       host.append(weiter);
       weiter.focus();
-      backbus.mikaReagiert(true);
+      backbus.steveReagiert(true);
     });
 
     const auftrag = element('p', mission.auftrag);
@@ -263,6 +263,6 @@
     host.append(form);
     host.hidden = false;
     titel.focus();
-    backbus.mikaWartetAufAntwort();
+    backbus.steveWartetAufAntwort();
   };
 })();
