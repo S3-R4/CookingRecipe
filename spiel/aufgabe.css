@@ -101,6 +101,17 @@
   box-shadow: inset 0 0 0 1px #6c9878;
 }
 
+#aufgabe .aufgabe-option.aufgabe-richtig {
+  border-color: #34794b;
+  background: #cef0d5;
+  box-shadow: inset 0.25rem 0 0 #34794b;
+}
+
+#aufgabe .aufgabe-option.aufgabe-richtig > .aufgabe-hinweis {
+  padding-inline-start: 1.4rem;
+  font-weight: 650;
+}
+
 #aufgabe .aufgabe-richtig > .aufgabe-hinweis {
   color: #29553a;
 }

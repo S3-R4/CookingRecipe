@@ -21,7 +21,7 @@
       const antwort = element('input');
       antwort.type = 'radio';
       antwort.name = 'antwort';
-      const hinweis = element('p', `Noch nicht richtig. ${option.feedback}`);
+      const hinweis = element('p');
       hinweis.id = `aufgabe-option-hinweis-${index + 1}`;
       hinweis.className = 'aufgabe-hinweis';
       hinweis.hidden = true;
@@ -57,17 +57,18 @@
         ersteAntwort.setAttribute('aria-describedby', auswahlHinweis.id);
         return { fokus: ersteAntwort, hinweis: auswahlHinweis.textContent };
       }
-      if (gewaehlt.option.richtig) {
-        gewaehlt.zeile.classList.add('aufgabe-richtig');
-        return { feedback: gewaehlt.option.feedback };
+      const { antwort, hinweis, option, zeile } = gewaehlt;
+      hinweis.textContent = `${option.richtig ? 'Richtig.' : 'Noch nicht richtig.'} ${option.feedback}`;
+      hinweis.hidden = false;
+      antwort.setAttribute('aria-describedby', hinweis.id);
+      if (option.richtig) {
+        zeile.classList.add('aufgabe-richtig');
+        return {};
       }
 
       markiert = gewaehlt;
-      const { antwort, hinweis, zeile } = gewaehlt;
       zeile.classList.add('aufgabe-fehler');
-      hinweis.hidden = false;
       antwort.setAttribute('aria-invalid', 'true');
-      antwort.setAttribute('aria-describedby', hinweis.id);
       return { fokus: antwort, hinweis: 'Unter deiner Antwort findest du einen Tipp für den nächsten Versuch.' };
     };
   }
@@ -199,11 +200,10 @@
       feld.disabled = abgabe.disabled = true;
       const fortschritt = beiRichtig?.();
       if (!host.contains(form)) return;
-      const meldung = [ergebnis.feedback, mission.erfolg].filter(Boolean).join(' ');
       const erfolg = element('section');
       erfolg.className = 'aufgabe-erfolg aufgabe-richtig';
       erfolg.id = 'aufgabe-erfolg';
-      erfolg.append(element('h3', 'Richtig gelöst'), element('p', meldung));
+      erfolg.append(element('h3', 'Richtig gelöst'), element('p', mission.erfolg));
       if (typeof fortschritt === 'string') erfolg.append(element('p', fortschritt));
       host.append(erfolg);
       weiter.setAttribute('aria-describedby', erfolg.id);
