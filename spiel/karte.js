@@ -74,7 +74,7 @@
     const kopf = element('div', undefined, 'kueche-kopf');
     kopf.append(titel, element('p', `Vorrat: ${vorrat.join(', ') || 'leer'}`, 'kueche-vorrat'));
 
-    const canvas = element('canvas', 'Küche mit Teigküche, Vorratskammer, Rezeptbuch und Backofen.');
+    const canvas = element('canvas', 'Ein geparkter Küchenbus mit Teigküche, Vorratskammer, Rezeptbuch und Backofen.');
     canvas.width = 1920;
     canvas.height = 1080;
     canvas.setAttribute('aria-hidden', 'true');
