@@ -4,7 +4,7 @@
   const winkel = 0.25;
   const cos = Math.cos(winkel);
   const sin = Math.sin(winkel);
-  const massstab = 44;
+  const massstab = 36;
   const neigung = 0.58;
   const hoehe = Math.sqrt(1 - neigung ** 2);
 
@@ -18,8 +18,8 @@
   function projiziere([x, y, z]) {
     const entfernung = x * sin + z * cos;
     return [
-      169 + (x * cos - z * sin) * massstab,
-      116 + (entfernung * neigung - y * hoehe) * massstab,
+      166 + (x * cos - z * sin) * massstab,
+      148 + (entfernung * neigung - y * hoehe) * massstab,
       entfernung * hoehe + y * neigung,
     ];
   }
@@ -28,9 +28,6 @@
     const kontext = canvas.getContext('2d');
     kontext.scale(2, 2);
     const reduzierteBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const boden = kontext.createLinearGradient(0, 0, 960, 520);
-    boden.addColorStop(0, '#eaf2ed');
-    boden.addColorStop(1, '#c2d7cc');
 
     function flaeche(punkte, farbe) {
       kontext.beginPath();
@@ -73,17 +70,106 @@
     }
 
     const keramik = ['#fff0d3', '#e6c6a4', '#bc947a'];
-    const wand = [];
-    quader(wand, -.18, -.35, -.18, 16.36, .34, 10.36, ['#ab7054', '#93614d', '#754e43']);
-    quader(wand, -.16, 0, -.16, 16.32, 1.65, .25, keramik);
-    quader(wand, -.16, 0, .09, .25, 1.65, 9.91, keramik);
-    const sockel = ['#a8c9b9', '#77a291', '#608e80'];
-    quader(wand, .09, 0, .09, 15.91, .25, .08, sockel);
-    quader(wand, .09, 0, .17, .08, .25, 9.83, sockel);
-    for (let x = .35; x < breite; x += .8) {
-      quader(wand, x, .94, .09, .025, .49, .006, ['#b9886c', '#c5a084', '#c5a084']);
+    const lack = ['#57998a', '#397d72', '#2a5c55'];
+    const chrom = ['#dfe5dc', '#b6c4bd', '#8a9e97'];
+    const glas = ['#b2d7d4', '#709fa9', '#577f8d'];
+    const asphalt = -2.19;
+    const buergersteig = [];
+    quader(buergersteig, -24, asphalt, -12, 72, .24, 10.15, ['#dfd0ba', '#afa697', '#938e84']);
+    quader(buergersteig, -24, asphalt + .24, -2.06, 72, .05, .24, ['#eee2cb', '#c4b8a8', '#aba59b']);
+    const strassenobjekte = [];
+    for (const x of [-1.4, 20.25]) {
+      quader(strassenobjekte, x, -1.96, -5.2, 1.95, .53, 1.22, ['#ddbf9e', '#b59177', '#9d7965']);
+      quader(strassenobjekte, x + .19, -1.43, -5.05, 1.54, .31, .88, ['#749c71', '#5b825b', '#4b7151']);
+      quader(strassenobjekte, x + .4, -1.12, -4.97, 1.04, .27, .7, ['#93b47b', '#6f9a65', '#598458']);
     }
-    quader(wand, .09, 1.44, .09, 15.91, .045, .052, sockel);
+    const lampe = ['#69817d', '#476565', '#344f52'];
+    quader(strassenobjekte, 22.7, -1.95, -3.1, .35, .19, .35, lampe);
+    quader(strassenobjekte, 22.8, -1.76, -3, .15, 3.82, .15, lampe);
+    quader(strassenobjekte, 22.8, 2.06, -3, .15, .12, .68, lampe);
+    quader(strassenobjekte, 22.63, 1.96, -2.5, .47, .25, .48, ['#66837b', '#eedcb1', '#a8a99a']);
+
+    const bus = [];
+    quader(bus, -.23, -.82, -.19, 19.72, .81, 10.41, lack);
+    quader(bus, -.26, -.28, 10.23, 19.76, .12, .05, ['#f5dfac', '#dabb7d', '#ac884f']);
+    quader(bus, -.16, 0, -.16, 16.32, 1.4, .25, lack);
+    quader(bus, -.16, 0, .09, .25, 1.65, 9.91, keramik);
+    quader(bus, .09, 0, .09, 15.91, .21, .08, keramik);
+    for (const x of [.48, 4.35, 8.22, 12.09]) {
+      quader(bus, x, 1.30, -.15, 3.37, 1.24, .26, keramik);
+      quader(bus, x + .12, 1.47, .117, 3.11, .92, .025, glas);
+      quader(bus, x + 1.62, 1.47, .148, .065, .92, .018, keramik);
+      quader(bus, x + .31, 2.07, .149, .94, .09, .017, ['#d0e7dc', '#bddbd7', '#86b4b8']);
+    }
+    quader(bus, -.19, 2.55, -.2, 16.42, .16, .43, lack);
+
+    quader(bus, 16.05, 0, .04, 3.43, 2.50, 10.13, lack);
+    quader(bus, 16.35, .89, 10.181, 2.7, 1.43, .04, keramik);
+    quader(bus, 16.47, 1.03, 10.23, 2.45, 1.15, .04, glas);
+    quader(bus, 17.68, 1.03, 10.273, .075, 1.15, .025, keramik);
+    quader(bus, 17.03, 1.85, 10.277, 1.12, .095, .025, ['#d0e7dc', '#bddbd7', '#86b4b8']);
+    quader(bus, 16.08, .15, 10.25, .19, 1.98, .04, chrom);
+    quader(bus, 16.69, .66, 10.27, .38, .08, .08, chrom);
+    quader(bus, 19.5, 1.02, .38, .05, 1.19, 9.38, keramik);
+    quader(bus, 19.57, 1.16, .51, .06, .91, 9.11, glas);
+    quader(bus, 19.64, 1.16, 4.95, .035, .91, .13, lack);
+    quader(bus, 16.02, 2.5, -.11, 3.58, .22, 10.45, keramik);
+    quader(bus, 19.61, -.69, .13, .19, .25, 10.01, chrom);
+    quader(bus, 19.56, .12, 2.54, .07, .4, 5.1, ['#33484b', '#33484b', '#293b40']);
+    for (const z of [.62, 8.75]) {
+      quader(bus, 19.57, .15, z, .08, .43, .85, ['#ffedb3', '#e9c274', '#ffe6a0']);
+    }
+    quader(bus, 19.46, 1.56, 10.19, .11, .1, .46, chrom);
+    quader(bus, 19.4, 1.45, 10.64, .22, .45, .16, lack);
+
+    function rad(x, z, y, radius, farbe) {
+      const kreis = Array.from({ length: 20 }, (_, i) => {
+        const winkel = i * Math.PI / 10;
+        return projiziere([x + Math.cos(winkel) * radius, y + Math.sin(winkel) * radius, z]);
+      });
+      flaeche(kreis, farbe);
+    }
+
+    function zeichneUmgebung() {
+      kontext.fillStyle = '#d1d9c1';
+      kontext.fillRect(0, 0, 960, 540);
+      ebene(-26, -1.9, 76, 35, '#515b62', asphalt);
+      ebene(-20, 12.27, 46, .10, '#c5c6b8', asphalt + .012);
+      for (let x = -6; x <= 27; x += 4.8) {
+        ebene(x, 15.0, 2.89, .14, '#f2d394', asphalt + .014);
+      }
+      for (let z = .15; z < 12; z += 1.23) {
+        ebene(22.04, z, 2.25, .66, '#e4e1d5', asphalt + .015);
+      }
+      zeichneFlaechen(buergersteig);
+      for (let x = -5; x < 36; x += 1.48) {
+        ebene(x, -6.9, .022, 4.68, '#c0b49f', -1.94);
+      }
+      ebene(-10, -3.28, 48, .026, '#c3b4a0', -1.94);
+      ebene(-10, -4.78, 48, .026, '#c3b4a0', -1.94);
+      zeichneFlaechen(strassenobjekte);
+      ebene(-.67, .42, 20.96, 10.62, '#303c43', asphalt + .02);
+      zeichneFlaechen(bus);
+
+      for (const x of [2.4, 16.7]) {
+        rad(x, 10.27, -.66, 1.27, '#e2c795');
+        rad(x, 10.36, -.94, 1.21, '#273437');
+        rad(x, 10.38, -.94, .92, '#394447');
+        rad(x, 10.40, -.94, .61, '#aebeaf');
+        rad(x, 10.42, -.94, .31, '#dce0cc');
+      }
+
+      kontext.save();
+      const [x, y] = projiziere([9.15, -.56, 10.28]);
+      kontext.translate(x, y);
+      kontext.transform(1, sin * neigung / cos, 0, 1, 0, 0);
+      kontext.font = '800 18px system-ui, sans-serif';
+      kontext.textAlign = 'center';
+      kontext.textBaseline = 'middle';
+      kontext.fillStyle = '#fff2c9';
+      kontext.fillText('BACKBUS', 0, 0);
+      kontext.restore();
+    }
 
     const moebel = stationen.map((station, index) => {
       const flaechen = [];
@@ -167,9 +253,7 @@
     }
 
     function zeichne(naheStation) {
-      kontext.fillStyle = boden;
-      kontext.fillRect(0, 0, 960, 540);
-      zeichneFlaechen(wand);
+      zeichneUmgebung();
       for (let z = .17; z < tiefe; z += 1) {
         for (let x = .17; x < breite; x += 1) {
           const farbe = (Math.floor(x) + Math.floor(z)) % 2 ? '#f0d7b6' : '#f8e6ca';

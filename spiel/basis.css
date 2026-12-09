@@ -2,13 +2,16 @@ body {
   max-inline-size: 72rem;
   margin: 0 auto;
   padding: clamp(0.75rem, 3vw, 2rem);
-  background: #fffaf0;
+  background: #d9e7dc;
   color: #30221d;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
 }
 
 h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin: 0 0 1rem;
   color: #244e46;
 }
